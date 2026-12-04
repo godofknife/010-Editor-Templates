@@ -1,0 +1,10 @@
+//------------------------------------------------
+//      File: p5r_FTD_FLDSCHOBJURARE.bt
+//   Purpose: Persona 5 Royal FLDSCHOBJURARE.FTD (loose file, e.g. for FEmulator).
+//            Game path: BASE.CPK\FIELD\FTD\FLDSCHOBJURARE.FTD
+//            Field names and notes: Persona_5R_FTD.bt / Persona_5R_FTD_auto.bt
+//  Category: Game
+// File Mask: FLDSCHOBJURARE.FTD
+//------------------------------------------------
+#define FTD_TABLE_NAME "FLDSCHOBJURARE"
+#include "Persona_5R_FTD.bt"

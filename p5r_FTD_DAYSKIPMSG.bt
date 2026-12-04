@@ -1,0 +1,10 @@
+//------------------------------------------------
+//      File: p5r_FTD_DAYSKIPMSG.bt
+//   Purpose: Persona 5 Royal DAYSKIPMSG.FTD (loose file, e.g. for FEmulator).
+//            Game path: BASE.CPK\SCHEDULER\DAYSKIPMSG.FTD
+//            Field names and notes: Persona_5R_FTD.bt / Persona_5R_FTD_auto.bt
+//  Category: Game
+// File Mask: DAYSKIPMSG.FTD
+//------------------------------------------------
+#define FTD_TABLE_NAME "DAYSKIPMSG"
+#include "Persona_5R_FTD.bt"

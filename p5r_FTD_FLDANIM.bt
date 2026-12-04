@@ -1,0 +1,10 @@
+//------------------------------------------------
+//      File: p5r_FTD_FLDANIM.bt
+//   Purpose: Persona 5 Royal FLDANIM.FTD (loose file, e.g. for FEmulator).
+//            Game path: BASE.CPK\FIELD\FTD\FLDANIM.FTD
+//            Field names and notes: Persona_5R_FTD.bt / Persona_5R_FTD_auto.bt
+//  Category: Game
+// File Mask: FLDANIM.FTD
+//------------------------------------------------
+#define FTD_TABLE_NAME "FLDANIM"
+#include "Persona_5R_FTD.bt"

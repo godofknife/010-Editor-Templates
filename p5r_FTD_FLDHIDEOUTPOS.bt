@@ -1,0 +1,10 @@
+//------------------------------------------------
+//      File: p5r_FTD_FLDHIDEOUTPOS.bt
+//   Purpose: Persona 5 Royal FLDHIDEOUTPOS.FTD (loose file, e.g. for FEmulator).
+//            Game path: BASE.CPK\FIELD\FTD\FLDHIDEOUTPOS.FTD
+//            Field names and notes: Persona_5R_FTD.bt / Persona_5R_FTD_auto.bt
+//  Category: Game
+// File Mask: FLDHIDEOUTPOS.FTD
+//------------------------------------------------
+#define FTD_TABLE_NAME "FLDHIDEOUTPOS"
+#include "Persona_5R_FTD.bt"

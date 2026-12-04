@@ -1,0 +1,1650 @@
+//------------------------------------------------
+// Persona_5R_FTD_auto.bt - per-table field widths for P5R PC FTD/CTD files.
+// Source: P5R.exe per-entry byte-swap handlers (name -> handler tables), emulated in Ghidra on a tagged
+// buffer; every u16/u32 below is a field the game byte-swaps. u8/char fields are never swapped.
+// f32 / char picked from vanilla data (all values float-shaped / printable text). FieldXX = byte offset.
+// u8 = the game never swaps these bytes: real bytes, padding, or a little-endian value (fclPackageTable price is LE).
+// u32 shown as one field may be two u16 halves in other templates; the game reads it as one 32-bit value.
+// Included by Persona_5R_FTD.bt; used only for tables that file has no named case for.
+// Generated 2026-11-19 (Harness/FtdDecode_tools/gen.py).
+//------------------------------------------------
+
+string FtdLower( string s )
+{
+    local int i;
+    local string r = s;
+    local string c;
+    r = "";
+    for ( i = 0; i < Strlen( s ); i++ ) { SPrintf( c, "%c", ToLower( s[i] ) ); r += c; }
+    return r;
+}
+
+typedef struct( u32 entrySize, string key )
+{
+    switch ( key )
+    {
+        case "allattrtable": // 0x1 bytes, swap 140eea4a0
+            if ( entrySize == 1 )
+            {
+                u8 Field00;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "autoattrtable": // 0x1 bytes, swap 140eea460
+            if ( entrySize == 1 )
+            {
+                u8 Field00;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "buturiattrtable": // 0x1 bytes, swap 140eea490
+            if ( entrySize == 1 )
+            {
+                u8 Field00;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "chatdatatable": // 0x2 bytes, swap 140c8fad0
+            if ( entrySize == 2 )
+            {
+                u16 Field00;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "chatopentable": // 0x24 bytes, swap 140c8fa40
+            if ( entrySize == 36 )
+            {
+                u16 Field00[2];
+                u32 Field04[5];
+                u16 Field18[5];
+                u8 Field22[2];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "cmbcmmchecktbl": // 0xB bytes, swap 140eea6a0
+            if ( entrySize == 11 )
+            {
+                u8 Field00[11];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "cmmarbeit": // 0x18 bytes, swap 140d390d0
+            if ( entrySize == 24 )
+            {
+                u16 Field00;
+                u8 Field02[2];
+                u32 Field04[5];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "cmmbooktable": // 0x10 bytes, swap 140d39020
+            if ( entrySize == 16 )
+            {
+                u32 Field00[4];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "cmmcall": // 0x8 bytes, swap 140d393b0
+            if ( entrySize == 8 )
+            {
+                u8 Field00[2];
+                u16 Field02[3];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "cmmeventbgm": // 0xC bytes, swap 140d39380
+            if ( entrySize == 12 )
+            {
+                u32 Field00;
+                u16 Field04;
+                u8 Field06[2];
+                u32 Field08;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "cmmeventno": // 0x10 bytes, swap 140d394b0
+            if ( entrySize == 16 )
+            {
+                u16 Field00;
+                u8 Field02[2];
+                u32 Field04;
+                u16 Field08;
+                u8 Field0A[2];
+                u32 Field0C;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "cmmfishinggauge": // 0xC bytes, swap 140d38de0
+            if ( entrySize == 12 )
+            {
+                u8 Field00[12];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "cmmfishingothers": // 0x4 bytes, swap 140d38dd0
+            if ( entrySize == 4 )
+            {
+                u32 Field00;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "cmmformat": // 0xBC bytes, swap 140d393e0
+            if ( entrySize == 188 )
+            {
+                u32 Field00[2];
+                u8 Field08[2];
+                u16 Field0A[13];
+                u32 Field24[38];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "cmmfunctioninfotable": // 0x8 bytes, swap 140d38d50
+            if ( entrySize == 8 )
+            {
+                u16 Field00[2];
+                u32 Field04;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "cmmfunctionopensptable": // 0x8 bytes, swap 140d38d30
+            if ( entrySize == 8 )
+            {
+                u16 Field00;
+                u8 Field02[2];
+                u32 Field04;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "cmmfunctiontable": // 0x78 bytes, swap 140d38d80
+            if ( entrySize == 120 )
+            {
+                struct {
+                    u16 Field00[3];
+                    u8 Field06[2];
+                    u32 Field08;
+                } Group00[10] <optimize=false>;  // 0xC bytes each
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "cmmhelp": // 0x18 bytes, swap 140d39310
+            if ( entrySize == 24 )
+            {
+                u16 Field00[12];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "cmmhelp_extra": // 0x18 bytes, swap 140d392a0
+            if ( entrySize == 24 )
+            {
+                u16 Field00[12];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "cmmhelpmember": // 0x14 bytes, swap 140d39240
+            if ( entrySize == 20 )
+            {
+                u16 Field00[10];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "cmmlockchecktable": // 0xDC bytes, swap 140d38cc0
+            if ( entrySize == 220 )
+            {
+                struct {
+                    u16 Field00[6];
+                    u32 Field0C[2];
+                } Group00[11] <optimize=false>;  // 0x14 bytes each
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "cmmnetreporttable": // 0x34 bytes, swap 140d39010
+            if ( entrySize == 52 )
+            {
+                u32 Field00;
+                u8 Field04[48];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "cmmnotinvite": // 0x10 bytes, swap 140d39160
+            if ( entrySize == 16 )
+            {
+                u16 Field00;
+                u8 Field02[2];
+                u32 Field04;
+                u16 Field08;
+                u8 Field0A[2];
+                u16 Field0C;
+                u8 Field0E[2];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "cmmpc_param_exp": // 0x8 bytes, swap 140d391a0
+            if ( entrySize == 8 )
+            {
+                u16 Field00[4];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "cmmspdatatable": // 0x4 bytes, swap 140d394e0
+            if ( entrySize == 4 )
+            {
+                u16 Field00[2];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "cmpalsnskillquesttable": // 0x4 bytes, swap 140c8fd00
+            if ( entrySize == 4 )
+            {
+                u16 Field00[2];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "cmparbeittable": // 0x30 bytes, swap 140c8faf0
+            if ( entrySize == 48 )
+            {
+                u16 Field00[9];
+                u8 Field12[2];
+                u32 Field14[2];
+                u16 Field1C[2];
+                u32 Field20[2];
+                u16 Field28[3];
+                u8 Field2E[2];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "cmpcalarbeitdrawofftable": // 0x8 bytes, swap 140c8fbc0
+            if ( entrySize == 8 )
+            {
+                u8 Field00[4];
+                u32 Field04;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "cmpcaltable": // 0x14 bytes, swap 140c8fbd0
+            if ( entrySize == 20 )
+            {
+                u16 Field00[2];
+                u32 Field04;
+                u16 Field08;
+                u8 Field0A[2];
+                u16 Field0C[2];
+                u32 Field10;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "cmpcmudresstable": // 0x2 bytes, swap 140c8fc40
+            if ( entrySize == 2 )
+            {
+                u16 Field00;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "cmpdailyskilltable": // 0x44 bytes, swap 140c8fc30
+            if ( entrySize == 68 )
+            {
+                u8 Field00[64];
+                u32 Field40;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "cmpfriendpsspskilltable": // 0x4 bytes, swap 140c8fce0
+            if ( entrySize == 4 )
+            {
+                u16 Field00[2];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "cmppscoopchgpersonaltable": // 0x8 bytes, swap 140c8fd40
+            if ( entrySize == 8 )
+            {
+                u16 Field00[4];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "cmppscoopskilltable": // 0x8 bytes, swap 140c8fd80
+            if ( entrySize == 8 )
+            {
+                u16 Field00[4];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "cmpquestsorttable": // 0x4 bytes, swap 140c8fcc0
+            if ( entrySize == 4 )
+            {
+                u16 Field00[2];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "datatdngtboxpack": // 0xF8 bytes, swap 141063f00
+            if ( entrySize == 248 )
+            {
+                struct {
+                    u8 Field00[4];
+                    u16 Field04[4];
+                } Group00[20] <optimize=false>;  // 0xC bytes each
+                u8 FieldF0[4];
+                u16 FieldF4;
+                u8 FieldF6[2];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "datencountpack": // 0xCC bytes, swap 141063fd0
+            if ( entrySize == 204 )
+            {
+                u8 Field00[8];
+                u16 Field08[9];
+                struct {
+                    u8 Field00[2];
+                    u16 Field02;
+                } Group1A[43] <optimize=false>;  // 0x4 bytes each
+                u8 FieldC6[6];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "dattbox": // 0x4 bytes, swap 141063ee0
+            if ( entrySize == 4 )
+            {
+                u16 Field00;
+                u8 Field02[2];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "dattboxrnd": // 0xA0 bytes, swap 141064c90
+            if ( entrySize == 160 )
+            {
+                struct {
+                    u8 Field00[2];
+                    u16 Field02;
+                } Group00[40] <optimize=false>;  // 0x4 bytes each
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "electricskilltbl": // 0x2 bytes, swap 140eea580
+            if ( entrySize == 2 )
+            {
+                u16 Field00;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclbookbonus": // 0x10 bytes, swap 140eea660
+            if ( entrySize == 16 )
+            {
+                u16 Field00[2];
+                u32 Field04;
+                f32 Field08;
+                u32 Field0C;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclcmbburstlvup": // 0x2 bytes, swap 140eeafc0
+            if ( entrySize == 2 )
+            {
+                u16 Field00;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclcmbburstpoint": // 0x4 bytes, swap 140eeafe0
+            if ( entrySize == 4 )
+            {
+                u32 Field00;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclcmbburstskill": // 0x14 bytes, swap 140eeaf20
+            if ( entrySize == 20 )
+            {
+                u16 Field00[10];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclcmbelectaccidenttable": // 0x2C bytes, swap 140eeacf0
+            if ( entrySize == 44 )
+            {
+                u16 Field00[2];
+                u32 Field04[10];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclcmbhelptable": // 0x8 bytes, swap 140eea640
+            if ( entrySize == 8 )
+            {
+                f32 Field00;
+                u32 Field04;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclcmbikenieexprate": // 0x2 bytes, swap 140eeafa0
+            if ( entrySize == 2 )
+            {
+                u16 Field00;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclcmbpsinfo": // 0x2 bytes, swap 140eeaff0
+            if ( entrySize == 2 )
+            {
+                u8 Field00[2];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclcmbspsklsettable_acc": // 0x14 bytes, swap 140eea1f0
+            if ( entrySize == 20 )
+            {
+                u16 Field00[10];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclcmbspsklsettable_asp": // 0x14 bytes, swap 140eea1e0
+            if ( entrySize == 20 )
+            {
+                u16 Field00[10];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclcmmrankmsgno": // 0x4 bytes, swap 140eea6b0
+            if ( entrySize == 4 )
+            {
+                u32 Field00;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclcombcellmainskill": // 0x2 bytes, swap 140eeaf80
+            if ( entrySize == 2 )
+            {
+                u16 Field00;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclcombcellrandskill": // 0x4 bytes, swap 140eeaf60
+            if ( entrySize == 4 )
+            {
+                u16 Field00[2];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclcombelectitemtable": // 0xC bytes, swap 140eead30
+            if ( entrySize == 12 )
+            {
+                u32 Field00[3];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclcombinebirthtable": // 0x8 bytes, swap 140eead90
+            if ( entrySize == 8 )
+            {
+                u32 Field00;
+                u16 Field04[2];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclcombinelift": // 0x8 bytes, swap 140eeaed0
+            if ( entrySize == 8 )
+            {
+                u32 Field00;
+                u16 Field04[2];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclcombineskillaffinity": // 0x2E bytes, swap 140eeacb0
+            if ( entrySize == 46 )
+            {
+                u16 Field00[23];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclcombineskilllimit": // 0x2 bytes, swap 140eeace0
+            if ( entrySize == 2 )
+            {
+                u8 Field00[2];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclcombinetable_highspread": // 0x2C bytes, swap 140eeadc0
+            if ( entrySize == 44 )
+            {
+                u16 Field00[2];
+                f32 Field04;
+                u32 Field08;
+                u16 Field0C[16];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclcombinetable_normal": // 0x1E bytes, swap 140eeaec0
+            if ( entrySize == 30 )
+            {
+                u8 Field00[30];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclcombinetable_normalhouma": // 0x1E bytes, swap 140eeade0
+            if ( entrySize == 30 )
+            {
+                u8 Field00[30];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclcombinetable_normalsp": // 0x2C bytes, swap 140eeadd0
+            if ( entrySize == 44 )
+            {
+                u16 Field00[2];
+                u32 Field04[2];
+                u16 Field0C[16];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclcombpublicfailps": // 0x2 bytes, swap 140eead50
+            if ( entrySize == 2 )
+            {
+                u16 Field00;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclcombpublicrareskill": // 0x2 bytes, swap 140eead70
+            if ( entrySize == 2 )
+            {
+                u16 Field00;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclcomulvmessage": // 0x2 bytes, swap 140eeaf00
+            if ( entrySize == 2 )
+            {
+                u16 Field00;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclcorprankbuytable": // 0x4 bytes, swap 140eeb3e0
+            if ( entrySize == 4 )
+            {
+                u16 Field00[2];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclcostumelineuptable": // 0x8 bytes, swap 140eeb2e0
+            if ( entrySize == 8 )
+            {
+                u16 Field00[3];
+                u8 Field06[2];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclcustomtypetable": // 0x4 bytes, swap 140eea180
+            if ( entrySize == 4 )
+            {
+                u16 Field00[2];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclhelpmsgtable": // 0x4 bytes, swap 140eeb440
+            if ( entrySize == 4 )
+            {
+                u32 Field00;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclhelptable_cell": // 0x8C bytes, swap 140eea850
+            if ( entrySize == 140 )
+            {
+                u32 Field00[2];
+                char Field08[128];
+                u16 Field88[2];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclhelptable_cell_help": // 0x8C bytes, swap 140eea810
+            if ( entrySize == 140 )
+            {
+                u32 Field00[2];
+                char Field08[128];
+                u16 Field88[2];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclhelptable_combine_g": // 0x8C bytes, swap 140eea9d0
+            if ( entrySize == 140 )
+            {
+                f32 Field00[2];
+                char Field08[128];
+                u16 Field88[2];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclhelptable_combine_g_help": // 0x8C bytes, swap 140eea990
+            if ( entrySize == 140 )
+            {
+                u32 Field00[2];
+                char Field08[128];
+                u16 Field88[2];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclhelptable_combine_help": // 0x8C bytes, swap 140eea950
+            if ( entrySize == 140 )
+            {
+                u32 Field00[2];
+                char Field08[128];
+                u16 Field88[2];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclhelptable_combine_root": // 0x8C bytes, swap 140eeaa50
+            if ( entrySize == 140 )
+            {
+                f32 Field00[2];
+                char Field08[128];
+                u16 Field88[2];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclhelptable_combine_sub": // 0x8C bytes, swap 140eeaa10
+            if ( entrySize == 140 )
+            {
+                f32 Field00;
+                u32 Field04;
+                char Field08[128];
+                u16 Field88[2];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclhelptable_compend": // 0x8C bytes, swap 140eea910
+            if ( entrySize == 140 )
+            {
+                u32 Field00[2];
+                char Field08[128];
+                u16 Field88[2];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclhelptable_compend_help": // 0x8C bytes, swap 140eea8d0
+            if ( entrySize == 140 )
+            {
+                f32 Field00;
+                u32 Field04;
+                char Field08[128];
+                u16 Field88[2];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclhelptable_compend_help_l": // 0x8C bytes, swap 140eea890
+            if ( entrySize == 140 )
+            {
+                f32 Field00;
+                u32 Field04;
+                char Field08[128];
+                u16 Field88[2];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclinjectiontable": // 0xC bytes, swap 140eea1a0
+            if ( entrySize == 12 )
+            {
+                u16 Field00[3];
+                u8 Field06[2];
+                f32 Field08;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclitemlineupacctable": // 0x2 bytes, swap 140eeb100
+            if ( entrySize == 2 )
+            {
+                u16 Field00;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclitemlineuptable": // 0x2 bytes, swap 140eeb120
+            if ( entrySize == 2 )
+            {
+                u16 Field00;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclloginittable": // 0x9 bytes, swap 140eea410
+            if ( entrySize == 9 )
+            {
+                u8 Field00[9];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclmementosshopflagtable": // 0x4 bytes, swap 140eeb030
+            if ( entrySize == 4 )
+            {
+                u32 Field00;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclmementosshoptable": // 0x14 bytes, swap 140eeb040
+            if ( entrySize == 20 )
+            {
+                u32 Field00[3];
+                u16 Field0C[2];
+                u32 Field10;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclmovietable": // 0x5 bytes, swap 140eeb210
+            if ( entrySize == 5 )
+            {
+                u8 Field00[5];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclpackagetable": // 0x18 bytes, swap 140eeb1e0
+            if ( entrySize == 24 )
+            {
+                struct {
+                    u16 Field00;
+                    u8 Field02[2];
+                } Group00[4] <optimize=false>;  // 0x4 bytes each
+                u16 Field10;
+                u8 Field12[6];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclpersonaaccminmax": // 0x2C bytes, swap 140eeaad0
+            if ( entrySize == 44 )
+            {
+                u16 Field00[22];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclpersonaskilladdnrmtable": // 0x10 bytes, swap 140eeab80
+            if ( entrySize == 16 )
+            {
+                u16 Field00[8];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclpersonaskilladdpertable": // 0x2 bytes, swap 140eeac60
+            if ( entrySize == 2 )
+            {
+                u16 Field00;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclpersonaskilladdraretable": // 0x10 bytes, swap 140eeab10
+            if ( entrySize == 16 )
+            {
+                u16 Field00[8];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclpersonaskillpowerup": // 0x6 bytes, swap 140eeac80
+            if ( entrySize == 6 )
+            {
+                u16 Field00[3];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclpscointable": // 0x8 bytes, swap 140eeb0a0
+            if ( entrySize == 8 )
+            {
+                u16 Field00;
+                u8 Field02[2];
+                u32 Field04;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclpstosklcardtable": // 0x2 bytes, swap 140eea440
+            if ( entrySize == 2 )
+            {
+                u16 Field00;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclpsturiboritable": // 0x8 bytes, swap 140eeb0c0
+            if ( entrySize == 8 )
+            {
+                u16 Field00;
+                u8 Field02[2];
+                u32 Field04;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclpsvintagetable": // 0x8 bytes, swap 140eeb080
+            if ( entrySize == 8 )
+            {
+                u16 Field00;
+                u8 Field02[2];
+                u32 Field04;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclpublicshopdatatable": // 0x4 bytes, swap 140eeb140
+            if ( entrySize == 4 )
+            {
+                u16 Field00;
+                u8 Field02[2];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclpublicshopitemprevtable": // 0x28 bytes, swap 140eeb160
+            if ( entrySize == 40 )
+            {
+                u8 Field00[2];
+                u16 Field02;
+                u8 Field04[12];
+                u32 Field10[3];
+                u8 Field1C[4];
+                u32 Field20;
+                u8 Field24[4];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclpublicshopitemtable": // 0x28 bytes, swap 140eeb1a0
+            if ( entrySize == 40 )
+            {
+                u8 Field00[2];
+                u16 Field02;
+                u8 Field04[12];
+                u32 Field10[3];
+                u8 Field1C[4];
+                u32 Field20;
+                u8 Field24[4];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclpublicshopjuicetable": // 0x2 bytes, swap 140eeb0e0
+            if ( entrySize == 2 )
+            {
+                u16 Field00;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclrecoveryskillrank": // 0x2 bytes, swap 140eea420
+            if ( entrySize == 2 )
+            {
+                u16 Field00;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclsaletable": // 0x4 bytes, swap 140eeb420
+            if ( entrySize == 4 )
+            {
+                u16 Field00[2];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fclsklcardattrtable": // 0x20 bytes, swap 140eea4c0
+            if ( entrySize == 32 )
+            {
+                char Field00[32];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "flameskilltbl": // 0x2 bytes, swap 140eea5e0
+            if ( entrySize == 2 )
+            {
+                u16 Field00;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldactframe": // 0x18 bytes, swap 1410656a0
+            if ( entrySize == 24 )
+            {
+                u8 Field00[24];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldactmovelen": // 0x2 bytes, swap 1410656c0
+            if ( entrySize == 2 )
+            {
+                u16 Field00;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldaddactanim": // 0x1A bytes, swap 141065590
+            if ( entrySize == 26 )
+            {
+                u16 Field00[2];
+                u8 Field04[6];
+                u16 Field0A[8];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldanim": // 0x20 bytes, swap 141067dc0
+            if ( entrySize == 32 )
+            {
+                u16 Field00[2];
+                u32 Field04[4];
+                u8 Field14[2];
+                u16 Field16[2];
+                u8 Field1A[6];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldarcanarand": // 0x8 bytes, swap 141065510
+            if ( entrySize == 8 )
+            {
+                u8 Field00[8];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldatdngaccidenttable": // 0x280 bytes, swap 141065960
+            if ( entrySize == 640 )
+            {
+                struct {
+                    u16 Field00;
+                    u8 Field02[2];
+                    u32 Field04;
+                } Group00[80] <optimize=false>;  // 0x8 bytes each
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldatdngcat": // 0x10 bytes, swap 141065620
+            if ( entrySize == 16 )
+            {
+                u8 Field00[4];
+                u32 Field04[3];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldatdngcommonparam": // 0x8 bytes, swap 141064c40
+            if ( entrySize == 8 )
+            {
+                u8 Field00[8];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldatdngformrnd": // 0x6 bytes, swap 141065950
+            if ( entrySize == 6 )
+            {
+                u8 Field00[6];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldatdnglayoutcomb": // 0x1F bytes, swap 141065850
+            if ( entrySize == 31 )
+            {
+                u8 Field00[31];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldatdngpack": // 0x1E bytes, swap 1410641e0
+            if ( entrySize == 30 )
+            {
+                u8 Field00[2];
+                u16 Field02;
+                u8 Field04[4];
+                u16 Field08;
+                u8 Field0A[2];
+                u16 Field0C[2];
+                u8 Field10[2];
+                u16 Field12;
+                u8 Field14[6];
+                u16 Field1A;
+                u8 Field1C[2];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldatdngpartssel": // 0x24 bytes, swap 141064c50
+            if ( entrySize == 36 )
+            {
+                u8 Field00[8];
+                u32 Field08[6];
+                u8 Field20[4];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldatdngplaceno": // 0x8 bytes, swap 141064c00
+            if ( entrySize == 8 )
+            {
+                u16 Field00[4];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldbfldpack": // 0x4 bytes, swap 141064d20
+            if ( entrySize == 4 )
+            {
+                u16 Field00[2];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldbglayoutse": // 0x8 bytes, swap 141065bc0
+            if ( entrySize == 8 )
+            {
+                u16 Field00[2];
+                u32 Field04;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldbgmcnd": // 0x14 bytes, swap 141063e60
+            if ( entrySize == 20 )
+            {
+                u16 Field00[2];
+                u8 Field04[10];
+                u16 Field0E;
+                u32 Field10;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldcorppos": // 0x14 bytes, swap 140fe0ca0
+            if ( entrySize == 20 )
+            {
+                u16 Field00[4];
+                f32 Field08[3];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "flddngassist": // 0x4 bytes, swap 141065ab0
+            if ( entrySize == 4 )
+            {
+                u16 Field00[2];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "flddngpack": // 0x10 bytes, swap 141064bd0
+            if ( entrySize == 16 )
+            {
+                u16 Field00[3];
+                u8 Field06[10];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "flddngplaceno": // 0x8 bytes, swap 141064c00
+            if ( entrySize == 8 )
+            {
+                u16 Field00[4];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "flddooranim": // 0x14 bytes, swap 141064e00
+            if ( entrySize == 20 )
+            {
+                u16 Field00[10];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "flddoorse": // 0xC bytes, swap 141065720
+            if ( entrySize == 12 )
+            {
+                u16 Field00[2];
+                u32 Field04[2];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldemyextraaction": // 0x94 bytes, swap 141065220
+            if ( entrySize == 148 )
+            {
+                u16 Field00[11];
+                struct {
+                    u8 Field00[2];
+                    u16 Field02[3];
+                } Group16[14] <optimize=false>;  // 0x8 bytes each
+                u8 Field86[4];
+                u16 Field8A[4];
+                u8 Field92[2];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldemynormalaction": // 0xA8 bytes, swap 1410648b0
+            if ( entrySize == 168 )
+            {
+                u16 Field00[11];
+                struct {
+                    u8 Field00[2];
+                    u16 Field02[3];
+                } Group16[14] <optimize=false>;  // 0x8 bytes each
+                u8 Field86[4];
+                u16 Field8A[7];
+                u8 Field98[8];
+                u16 FieldA0[3];
+                u8 FieldA6[2];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldemyrareaction": // 0x18 bytes, swap 141064830
+            if ( entrySize == 24 )
+            {
+                u16 Field00[8];
+                u8 Field10[2];
+                u16 Field12;
+                u8 Field14[4];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldemystrongaction": // 0xAA bytes, swap 1410644a0
+            if ( entrySize == 170 )
+            {
+                u16 Field00[11];
+                struct {
+                    u8 Field00[2];
+                    u16 Field02[3];
+                } Group16[14] <optimize=false>;  // 0x8 bytes each
+                u8 Field86[4];
+                u16 Field8A[7];
+                u8 Field98[10];
+                u16 FieldA2[3];
+                u8 FieldA8[2];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldentranceno": // 0x8 bytes, swap 141065910
+            if ( entrySize == 8 )
+            {
+                u16 Field00;
+                u8 Field02[2];
+                u32 Field04;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldenvlist": // 0x10 bytes, swap 140fe0e70
+            if ( entrySize == 16 )
+            {
+                u16 Field00[2];
+                u32 Field04[3];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldexpmapflag": // 0x8 bytes, swap 1410657c0
+            if ( entrySize == 8 )
+            {
+                u16 Field00[2];
+                u32 Field04;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldfadetyperule": // 0xC bytes, swap 141065800
+            if ( entrySize == 12 )
+            {
+                u16 Field00[5];
+                u8 Field0A[2];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldfollowernameno": // 0xC bytes, swap 141065640
+            if ( entrySize == 12 )
+            {
+                u16 Field00[2];
+                u32 Field04;
+                u16 Field08;
+                u8 Field0A[2];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldfootstepcnd": // 0x8 bytes, swap 141063ea0
+            if ( entrySize == 8 )
+            {
+                u16 Field00[3];
+                u8 Field06[2];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldgimmickse": // 0xC bytes, swap 141065750
+            if ( entrySize == 12 )
+            {
+                u16 Field00[2];
+                u32 Field04[2];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldhideoutpos": // 0x8 bytes, swap 141065aa0
+            if ( entrySize == 8 )
+            {
+                u32 Field00;
+                u8 Field04[4];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldmodelse": // 0x40 bytes, swap 141065b20
+            if ( entrySize == 64 )
+            {
+                u16 Field00[3];
+                u8 Field06[2];
+                u32 Field08[10];
+                u16 Field30;
+                u8 Field32[2];
+                u32 Field34[2];
+                u8 Field3C[4];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldobjflag": // 0xA0 bytes, swap 141064140
+            if ( entrySize == 160 )
+            {
+                struct {
+                    u32 Field00;
+                    u16 Field04[4];
+                    u8 Field0C[4];
+                } Group00[10] <optimize=false>;  // 0x10 bytes each
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldparamupfunc": // 0x64 bytes, swap 1410659c0
+            if ( entrySize == 100 )
+            {
+                u16 Field00[3];
+                u8 Field06[14];
+                u32 Field14[2];
+                u16 Field1C[4];
+                u32 Field24[16];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldpcattachitem": // 0x10 bytes, swap 1410656e0
+            if ( entrySize == 16 )
+            {
+                u16 Field00[3];
+                u8 Field06[2];
+                u32 Field08[2];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldpcbagstate": // 0x14 bytes, swap 141064ec0
+            if ( entrySize == 20 )
+            {
+                u16 Field00[4];
+                u32 Field08[3];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldplaceno": // 0x8 bytes, swap 141064c00
+            if ( entrySize == 8 )
+            {
+                u16 Field00[4];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldplayerrestparam": // 0x8 bytes, swap 141065bf0
+            if ( entrySize == 8 )
+            {
+                u16 Field00[3];
+                u8 Field06[2];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldplayerspeed": // 0xC bytes, swap 1410658e0
+            if ( entrySize == 12 )
+            {
+                u32 Field00;
+                u16 Field04[2];
+                u8 Field08[4];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldpoolconnect": // 0x2C bytes, swap 141065ad0
+            if ( entrySize == 44 )
+            {
+                u16 Field00[22];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldsaferoomchkcounter": // 0x4 bytes, swap 141065e60
+            if ( entrySize == 4 )
+            {
+                u32 Field00;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldsaferoomupdatevaluepack": // 0x4 bytes, swap 141065e70
+            if ( entrySize == 4 )
+            {
+                u32 Field00;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldsavedataplace": // 0x34 bytes, swap 141065610
+            if ( entrySize == 52 )
+            {
+                u8 Field00[52];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldschobjblank": // 0x4 bytes, swap 141063ee0
+            if ( entrySize == 4 )
+            {
+                u16 Field00;
+                u8 Field02[2];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldschobjurare": // 0x28 bytes, swap 141065790
+            if ( entrySize == 40 )
+            {
+                struct {
+                    u8 Field00[2];
+                    u16 Field02;
+                } Group00[10] <optimize=false>;  // 0x4 bytes each
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldstateonly": // 0x4 bytes, swap 141063ed0
+            if ( entrySize == 4 )
+            {
+                u32 Field00;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldsymmodelno": // 0x2 bytes, swap 141064d00
+            if ( entrySize == 2 )
+            {
+                u16 Field00;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldsymmodelscl": // 0x4 bytes, swap 141065680
+            if ( entrySize == 4 )
+            {
+                u16 Field00[2];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldsymsummon": // 0x7 bytes, swap 1410657f0
+            if ( entrySize == 7 )
+            {
+                u8 Field00[7];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldsymvoicepack": // 0x8 bytes, swap 141065570
+            if ( entrySize == 8 )
+            {
+                u32 Field00;
+                u16 Field04;
+                u8 Field06[2];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldtestdngpack": // 0x10 bytes, swap 141064bd0
+            if ( entrySize == 16 )
+            {
+                u16 Field00[3];
+                u8 Field06[10];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldtestdngplaceno": // 0x8 bytes, swap 141064c00
+            if ( entrySize == 8 )
+            {
+                u16 Field00[4];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldtestexistlist": // 0x10 bytes, swap 140fe1610
+            if ( entrySize == 16 )
+            {
+                u16 Field00[4];
+                u32 Field08[2];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldwireanimdata": // 0x70 bytes, swap 141065c20
+            if ( entrySize == 112 )
+            {
+                u16 Field00[24];
+                u32 Field30[7];
+                u16 Field4C[16];
+                u32 Field6C;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "fldwthreff": // 0xC bytes, swap 141065780
+            if ( entrySize == 12 )
+            {
+                u8 Field00[12];
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "freezeskilltbl": // 0x2 bytes, swap 140eea5a0
+            if ( entrySize == 2 )
+            {
+                u16 Field00;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "magicattrtable": // 0x1 bytes, swap 140eea480
+            if ( entrySize == 1 )
+            {
+                u8 Field00;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "rank0mesdat": // 0xC bytes, swap 140eea6c0
+            if ( entrySize == 12 )
+            {
+                u8 Field00[2];
+                u16 Field02;
+                u8 Field04[2];
+                u16 Field06;
+                u8 Field08[2];
+                u16 Field0A;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "recoveryattrtable": // 0x1 bytes, swap 140eea470
+            if ( entrySize == 1 )
+            {
+                u8 Field00;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "recoveryskilltbl": // 0x2 bytes, swap 140eea560
+            if ( entrySize == 2 )
+            {
+                u16 Field00;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "supportskilltbl": // 0x2 bytes, swap 140eea540
+            if ( entrySize == 2 )
+            {
+                u16 Field00;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "weathercommubonus": // 0x2 bytes, swap 140eea620
+            if ( entrySize == 2 )
+            {
+                u16 Field00;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "weatherunconditionalbonus": // 0x14 bytes, swap 140eea4d0
+            if ( entrySize == 20 )
+            {
+                struct {
+                    u8 Field00[2];
+                    u16 Field02;
+                } Group00[5] <optimize=false>;  // 0x4 bytes each
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "windskilltbl": // 0x2 bytes, swap 140eea5c0
+            if ( entrySize == 2 )
+            {
+                u16 Field00;
+            }
+            else u8 Data[ entrySize ];
+            break;
+        case "chattitlename": // 0x40-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 64 ) char Text[64];
+            else u8 Data[ entrySize ];
+            break;
+        case "cmmarcanasphelp": // 0x40-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 64 ) char Text[64];
+            else u8 Data[ entrySize ];
+            break;
+        case "cmmareaname": // 0x40-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 64 ) char Text[64];
+            else u8 Data[ entrySize ];
+            break;
+        case "cmmclubname": // 0x40-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 64 ) char Text[64];
+            else u8 Data[ entrySize ];
+            break;
+        case "cmmfixstring": // 0x20-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 32 ) char Text[32];
+            else u8 Data[ entrySize ];
+            break;
+        case "cmmmembername": // 0x40-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 64 ) char Text[64];
+            else u8 Data[ entrySize ];
+            break;
+        case "cmmname": // 0x40-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 64 ) char Text[64];
+            else u8 Data[ entrySize ];
+            break;
+        case "cmmname_extra": // 0x40-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 64 ) char Text[64];
+            else u8 Data[ entrySize ];
+            break;
+        case "cmmpc_param_name": // 0x14-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 20 ) char Text[20];
+            else u8 Data[ entrySize ];
+            break;
+        case "cmmphantomthiefname": // 0x40-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 64 ) char Text[64];
+            else u8 Data[ entrySize ];
+            break;
+        case "cmparbeitname": // 0x40-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 64 ) char Text[64];
+            else u8 Data[ entrySize ];
+            break;
+        case "cmpconfighelp": // 0x80-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 128 ) char Text[128];
+            else u8 Data[ entrySize ];
+            break;
+        case "cmpconfighelpnx": // 0x80-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 128 ) char Text[128];
+            else u8 Data[ entrySize ];
+            break;
+        case "cmpconfighelpps5": // 0x80-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 128 ) char Text[128];
+            else u8 Data[ entrySize ];
+            break;
+        case "cmpconfighelpsteam": // 0x80-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 128 ) char Text[128];
+            else u8 Data[ entrySize ];
+            break;
+        case "cmpconfighelpxbox": // 0x80-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 128 ) char Text[128];
+            else u8 Data[ entrySize ];
+            break;
+        case "cmpconfigitem": // 0x40-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 64 ) char Text[64];
+            else u8 Data[ entrySize ];
+            break;
+        case "cmpconfigitemnx": // 0x40-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 64 ) char Text[64];
+            else u8 Data[ entrySize ];
+            break;
+        case "cmpconfigitemps5": // 0x40-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 64 ) char Text[64];
+            else u8 Data[ entrySize ];
+            break;
+        case "cmpconfigitemsteam": // 0x40-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 64 ) char Text[64];
+            else u8 Data[ entrySize ];
+            break;
+        case "cmpconfigitemxbox": // 0x40-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 64 ) char Text[64];
+            else u8 Data[ entrySize ];
+            break;
+        case "cmpdifficultname": // 0x40-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 64 ) char Text[64];
+            else u8 Data[ entrySize ];
+            break;
+        case "cmpmoneypanelstring": // 0x40-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 64 ) char Text[64];
+            else u8 Data[ entrySize ];
+            break;
+        case "cmppersonaparam": // 0x40-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 64 ) char Text[64];
+            else u8 Data[ entrySize ];
+            break;
+        case "cmpsystemhelp": // 0x40-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 64 ) char Text[64];
+            else u8 Data[ entrySize ];
+            break;
+        case "cmpsystemmenu": // 0x40-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 64 ) char Text[64];
+            else u8 Data[ entrySize ];
+            break;
+        case "fclcmbcomtext": // 0x30-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 48 ) char Text[48];
+            else u8 Data[ entrySize ];
+            break;
+        case "fclcustompartsname": // 0x30-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 48 ) char Text[48];
+            else u8 Data[ entrySize ];
+            break;
+        case "fclguntypename": // 0x30-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 48 ) char Text[48];
+            else u8 Data[ entrySize ];
+            break;
+        case "fclinjectionname": // 0x40-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 64 ) char Text[64];
+            else u8 Data[ entrySize ];
+            break;
+        case "fcllogformattext": // 0x18-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 24 ) char Text[24];
+            else u8 Data[ entrySize ];
+            break;
+        case "fclmmtshopnumheromessage": // 0x30-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 48 ) char Text[48];
+            else u8 Data[ entrySize ];
+            break;
+        case "fclmmtshopselmessage": // 0x30-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 48 ) char Text[48];
+            else u8 Data[ entrySize ];
+            break;
+        case "fclsearchtext": // 0x30-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 48 ) char Text[48];
+            else u8 Data[ entrySize ];
+            break;
+        case "fclsetitemname": // 0x30-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 48 ) char Text[48];
+            else u8 Data[ entrySize ];
+            break;
+        case "fclsimplehelp": // 0x40-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 64 ) char Text[64];
+            else u8 Data[ entrySize ];
+            break;
+        case "fclspreadtext": // 0x40-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 64 ) char Text[64];
+            else u8 Data[ entrySize ];
+            break;
+        case "fclsuggesttypename": // 0x40-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 64 ) char Text[64];
+            else u8 Data[ entrySize ];
+            break;
+        case "fclviewtypetext": // 0x30-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 48 ) char Text[48];
+            else u8 Data[ entrySize ];
+            break;
+        case "fclweaponcategoryname": // 0x30-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 48 ) char Text[48];
+            else u8 Data[ entrySize ];
+            break;
+        case "fclweaponhelp": // 0x30-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 48 ) char Text[48];
+            else u8 Data[ entrySize ];
+            break;
+        case "fclweaponselllist": // 0x30-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 48 ) char Text[48];
+            else u8 Data[ entrySize ];
+            break;
+        case "fclweapontopmenu": // 0x30-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 48 ) char Text[48];
+            else u8 Data[ entrySize ];
+            break;
+        case "fclweapontypename": // 0x30-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 48 ) char Text[48];
+            else u8 Data[ entrySize ];
+            break;
+        case "fldlmaplockedcorpname": // 0x40-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 64 ) char Text[64];
+            else u8 Data[ entrySize ];
+            break;
+        case "pweatherbonus": // 0x40-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 64 ) char Text[64];
+            else u8 Data[ entrySize ];
+            break;
+        case "teamnameentryngword": // 0x40-byte text entries; exe has no swap handler (bytes only)
+            if ( entrySize == 64 ) char Text[64];
+            else u8 Data[ entrySize ];
+            break;
+        default:
+            u8 Data[ entrySize ];
+            break;
+    }
+} FtdAutoEntry;

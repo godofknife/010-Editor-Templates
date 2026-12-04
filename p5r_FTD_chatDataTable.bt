@@ -1,0 +1,10 @@
+//------------------------------------------------
+//      File: p5r_FTD_chatDataTable.bt
+//   Purpose: Persona 5 Royal chatDataTable.ctd (loose file, e.g. for FEmulator).
+//            Game path: EN.CPK\INIT\CMPTABLE.BIN > chatDataTable.ctd
+//            Field names and notes: Persona_5R_FTD.bt / Persona_5R_FTD_auto.bt
+//  Category: Game
+// File Mask: chatDataTable.ctd
+//------------------------------------------------
+#define FTD_TABLE_NAME "chatDataTable"
+#include "Persona_5R_FTD.bt"

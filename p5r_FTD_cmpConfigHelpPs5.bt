@@ -1,0 +1,10 @@
+//------------------------------------------------
+//      File: p5r_FTD_cmpConfigHelpPs5.bt
+//   Purpose: Persona 5 Royal cmpConfigHelpPs5.ctd (loose file, e.g. for FEmulator).
+//            Game path: EN.CPK\INIT\CMPTABLE.BIN > cmpConfigHelpPs5.ctd
+//            Field names and notes: Persona_5R_FTD.bt / Persona_5R_FTD_auto.bt
+//  Category: Game
+// File Mask: cmpConfigHelpPs5.ctd
+//------------------------------------------------
+#define FTD_TABLE_NAME "cmpConfigHelpPs5"
+#include "Persona_5R_FTD.bt"

@@ -1,0 +1,10 @@
+//------------------------------------------------
+//      File: p5r_FTD_pWeatherCondition.bt
+//   Purpose: Persona 5 Royal pWeatherCondition.ftd (loose file, e.g. for FEmulator).
+//            Game path: EN.CPK\INIT\FCLTABLE.BIN > pWeatherCondition.ftd
+//            Field names and notes: Persona_5R_FTD.bt / Persona_5R_FTD_auto.bt
+//  Category: Game
+// File Mask: pWeatherCondition.ftd
+//------------------------------------------------
+#define FTD_TABLE_NAME "pWeatherCondition"
+#include "Persona_5R_FTD.bt"

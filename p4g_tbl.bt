@@ -2,6 +2,7 @@
 //--- 010 Editor v8.0 Binary Template
 //  Template for P4G tables that was built off of the P5 TBL template.  Credits to TGE, Lillian Goulston, and Scarltz for setting up the original template's structure and data.
 //  Currently supports PERSONA.TBl, UNIT.TBL, and partially supports ENCOUNT.TBL
+//  2026-12-04: UNIT flags, ENCOUNT flags/segment 2 and AICALC segments decoded from P4G.exe (Steam) code; addresses in comments.
 //------------------------------------------------
 
 //---------------------------------------------
@@ -40,22 +41,44 @@ typedef struct
 typedef struct
 {
     u8 bit0 : 1;
-    u8 bit1 : 1 <name = "Infinite SP">;
-    u8 bit2 : 1 <name = "Hidden Analysis?">;
-    u8 bit3 : 1 <name = "Disable Knockdown?">;
+    u8 bit1 : 1;
+    u8 bit2 : 1;
+    u8 bit3 : 1;
     u8 bit4 : 1;
     u8 bit5 : 1;
     u8 bit6 : 1;
     u8 bit7 : 1;
     u8 bit8 : 1;
-    u8 bit9 : 1 <name = "Disable Critical?">;
+    u8 bit9 : 1;
     u8 bit10 : 1;
-    u8 bit11 : 1 <name = "Gain Two Turns?">;
+    u8 bit11 : 1;
     u8 bit12 : 1;
     u8 bit13 : 1;
     u8 bit14 : 1;
     u8 bit15 : 1;
 } b16;
+
+// UNIT.TBL enemy flags (u16). Decoded from P4G.exe (Steam) readers of the UNIT segment 0 pointer; "no reader" = none of
+// the 66 code sites that read UNIT segment 0 tests that bit (bounded search; may still be unused leftovers from PS2 P4).
+typedef struct
+{
+    u8 bit0 : 1 <name = "bit0 (no reader found)", comment = "Set on most story bosses in vanilla. No P4G.exe code tests it.">;
+    u8 InfiniteSP : 1 <name = "Infinite SP", comment = "Skill SP cost is 0 for this enemy (cost function 0x1400D3F40).">;
+    u8 Boss : 1 <name = "Boss", comment = "IsBoss (0x1400D5E30): immune to instant-kill skills, damage uses the Boss half of AICALC Segment1 (level-difference table), ignores the global affinity-reveal override, boss camera/turn handling.">;
+    u8 NoKnockdown : 1 <name = "Cannot be knocked down", comment = "Weakness / critical hits never knock this enemy down (0x1400D5130, 0x1400D5200).">;
+    u8 bit4 : 1 <name = "bit4 (no reader found)">;
+    u8 bit5 : 1 <name = "Hit chance x0.75 (unused)", comment = "Multiplies a hit-rate term by 0.75 in the accuracy/evasion formula (0x1400D232C). Unused in vanilla data.">;
+    u8 TreasureHand : 1 <name = "Treasure Hand (navigator)", comment = "Battle-start navigator comment uses the treasure-shadow line (0x1400BDC50).">;
+    u8 Reaper : 1 <name = "Reaper (navigator)", comment = "Battle-start navigator comment uses the Reaper warning line (0x1400BDC50).">;
+    u8 bit8 : 1 <name = "bit8 (no reader found)">;
+    u8 bit9 : 1 <name = "bit9 (no reader found)", comment = "Old guess: Disable Critical. No P4G.exe code tests this bit.">;
+    u8 PoisonFixed50 : 1 <name = "Poison = fixed 50 HP", comment = "Poison deals a fixed 50 HP per tick instead of 10% max HP (0x140079585). Vanilla: Shadow Chie.">;
+    u8 ActsTwice : 1 <name = "Acts twice per turn", comment = "Its turn is queued a second time (0x1400474FD). Vanilla: Reaper 288, Gorgeous King, Heaven's Giant.">;
+    u8 LongStatChanges : 1 <name = "Stat changes last 6 turns", comment = "-kaja/-nda applied to this enemy add 6 turns instead of 3 (0x1400D0737, 0x1400D1810).">;
+    u8 FleeAlwaysWorks : 1 <name = "Escape always succeeds", comment = "Its escape action uses the successful-flee sequence (0x14007848F). Vanilla: Treasure Hands.">;
+    u8 BossLikeSpecial : 1 <name = "Special (Reaper/Hand)", comment = "Like Boss only for: ignoring the global affinity-reveal override (0x1400993F0) and the per-turn battle state bit (0x1400DEDBC). Not boss for damage or instant kill.">;
+    u8 FixedPosition : 1 <name = "Skip spawn position clamp", comment = "Skips the battle-start position clamp (0x1400CC220); used by large mid-bosses.">;
+} TUnitFlags;
 
 typedef struct
 {
@@ -93,40 +116,41 @@ typedef struct
     u8 bit31 : 1;
 } b32;
 
+// ENCOUNT.TBL encounter flags (u32), decoded from P4G.exe (Steam) readers of the ENCOUNT segment 0 pointer.
 typedef struct
 {
-    u8 bit0 : 1 <name = "Allow Escape?">;
-    u8 bit1 : 1;
-    u8 bit2 : 1;
-    u8 bit3 : 1;
-    u8 bit4 : 1 <name = "Enemy Gets First Turn?">;
-    u8 bit5 : 1 <name = "Use an Encounter Script?">;
-    u8 bit6 : 1;
-    u8 bit7 : 1;
-    u8 bit8 : 1;
-    u8 bit9 : 1;
-    u8 bit10 : 1 <name = "No Navigator Voice?">;
-    u8 bit11 : 1;
-    u8 bit12 : 1;
-    u8 bit13 : 1;
-    u8 bit14 : 1;
-    u8 bit15 : 1;
-    u8 bit16 : 1;
-    u8 bit17 : 1;
-    u8 bit18 : 1;
-    u8 bit19 : 1;
-    u8 bit20 : 1;
-    u8 bit21 : 1;
-    u8 bit22 : 1;
-    u8 bit23 : 1;
-    u8 bit24 : 1;
-    u8 bit25 : 1;
-    u8 bit26 : 1;
-    u8 bit27 : 1;
-    u8 bit28 : 1;
-    u8 bit29 : 1;
-    u8 bit30 : 1;
-    u8 bit31 : 1;
+    u8 AllowEscape : 1 <name = "Escape allowed", comment = "Run command enabled (0x14009924D, 0x1400A48E0).">;
+    u8 NoShuffleTime : 1 <name = "No Shuffle Time", comment = "Shuffle Time never triggers after this battle (0x1400966D0). Bosses.">;
+    u8 AlwaysShuffleTime : 1 <name = "Always Shuffle Time", comment = "Shuffle Time always triggers (0x1400966D0). Unused in vanilla.">;
+    u8 NoAdvantage : 1 <name = "No first-strike advantage", comment = "Neither side gets a first-turn advantage (0x1400967F0, 0x1400B2190).">;
+    u8 EnemyAdvantage : 1 <name = "Enemy acts first", comment = "Enemy advantage start (0x1400967F0, 0x1400B2190).">;
+    u8 EncounterScript : 1 <name = "Use encounter script", comment = "Runs the battle event script at start (0x1400B2190) and blocks escape.">;
+    u8 bit6 : 1 <comment = "No reader found in P4G.exe; 0 in vanilla.">;
+    u8 NoCatchUpExp : 1 <name = "No catch-up EXP", comment = "Skips the AICALC Segment7 level-gap EXP multiplier (0x140100F50). Story bosses.">;
+    u8 bit8 : 1 <name = "bit8 (status roll skip)", comment = "Skips a battle-start random enemy status roll that only runs when field flag 0x1228 bit3 is set (0x1400B2311). Unused in vanilla.">;
+    u8 NoAdvantageState : 1 <name = "No advantage battle state", comment = "On an advantage start, does not set battle state bit 0x100000 (0x1400B2280). Reaper encounters.">;
+    u8 NoNavigatorVoice : 1 <name = "No navigator voice", comment = "Navigator voice lines are not played (0x1400BF940).">;
+    u8 PlayerAdvantage : 1 <name = "Party acts first", comment = "Player advantage start (0x1400967F0, 0x1400B2190). Unused in vanilla.">;
+    u8 NavigatorNoRepeat : 1 <name = "Navigator lines play once", comment = "A navigator line already played in this battle is not played again (0x1400BFA2E).">;
+    u8 PostBattleSeg8 : 1 <name = "Post-battle AICALC Segment8 value", comment = "After battle stores AICALC Segment8[highest defeated enemy level - leader level, clamped] (0x1400B46B8). Vanilla: the 6 dungeon mid-bosses.">;
+    u8 StartSPZero : 1 <name = "Start with SP 0", comment = "Battle start sets each unit SP to 0 (1 with skill/item 0x11F) (0x1400B7371). Unused in vanilla.">;
+    u8 StartSPHalved : 1 <name = "Start with SP halved", comment = "Battle start halves each unit SP, party capped at 999 (0x1400B7371). Hollow Forest encounters.">;
+    u8 bit16 : 1 <comment = "No reader found in P4G.exe; 0 in vanilla.">;
+    u8 bit17 : 1 <comment = "No reader found in P4G.exe; 0 in vanilla.">;
+    u8 bit18 : 1 <comment = "No reader found in P4G.exe; 0 in vanilla.">;
+    u8 bit19 : 1 <comment = "No reader found in P4G.exe; 0 in vanilla.">;
+    u8 bit20 : 1 <comment = "No reader found in P4G.exe; 0 in vanilla.">;
+    u8 bit21 : 1 <comment = "No reader found in P4G.exe; 0 in vanilla.">;
+    u8 bit22 : 1 <comment = "No reader found in P4G.exe; 0 in vanilla.">;
+    u8 bit23 : 1 <comment = "No reader found in P4G.exe; 0 in vanilla.">;
+    u8 bit24 : 1 <comment = "No reader found in P4G.exe; 0 in vanilla.">;
+    u8 bit25 : 1 <comment = "No reader found in P4G.exe; 0 in vanilla.">;
+    u8 bit26 : 1 <comment = "No reader found in P4G.exe; 0 in vanilla.">;
+    u8 bit27 : 1 <comment = "No reader found in P4G.exe; 0 in vanilla.">;
+    u8 bit28 : 1 <comment = "No reader found in P4G.exe; 0 in vanilla.">;
+    u8 bit29 : 1 <comment = "No reader found in P4G.exe; 0 in vanilla.">;
+    u8 bit30 : 1 <comment = "No reader found in P4G.exe; 0 in vanilla.">;
+    u8 bit31 : 1 <comment = "No reader found in P4G.exe; 0 in vanilla.">;
 } Encounter_Flags;
 
 //---------------------------------------------
@@ -277,193 +301,245 @@ typedef struct
     u8 Data[ 320 ];
 } TElsaiSegment2Entry;
 
-// AICalc tables
-// Segment1 probably has bigger chunks than u32
+// AICalc tables (template SegmentN = file segment N-1). Decoded from P4G.exe (Steam) 2026-12-04.
+// Values feed hard-coded battle formulas (table 0x14090B0A0) through the variable getter 0x1400DA420.
 typedef struct
 {
-    f32 Unknown;
+    f32 Normal[ 63 ] <name = "Normal", comment = "Damage multiplier by level difference: index = attacker level - defender level + 31 (clamped -31..+31). Vanilla 1.0 up to +5, then +0.1 per level to 3.0.">;
+    f32 Boss[ 63 ] <name = "Boss", comment = "Same, used when attacker or defender has UNIT flag Boss.">;
 } TAICalc_Segment1;
 
 typedef struct
 {
-    f32 Unknown;
+    f32 Value[ 13 ] <comment = "Formula variable 24: index = (attacker level - defender level, moved 1 toward 0) / 3, clamped -6..+6, + 6. All 1.0 in vanilla.">;
 } TAICalc_Segment2;
 
 typedef struct
 {
-    f32 Unknown;
+    f32 Value[ 15 ] <comment = "No code reads this segment pointer. All 1.0 in vanilla.">;
 } TAICalc_Segment3;
 
 typedef struct
 {
-    f32 Unknown;
+    s16 ByMagic[ 10 ] <comment = "Formula variable 25: index = attacker stat #1 (Magic) / 5, max 9. All 0 in vanilla.">;
 } TAICalc_Segment4;
 
 typedef struct
 {
-    f32 Unknown;
+    s16 ByMagic[ 20 ] <comment = "Formula variable 26: index = attacker stat #1 (Magic) / 4, clamped to 20. Index 20 reads 2 bytes past this array (padding) - game bug.">;
 } TAICalc_Segment5;
 
 typedef struct
 {
-    u8 Unknown;
-    u8 Unknown;
-    u8 Unknown;
+    u8 Down <name = "Stage -1 (%)">;
+    u8 Neutral <name = "Stage 0 (%)">;
+    u8 Up <name = "Stage +1 (%)">;
+} TAICalc_StatChangeRow;
+
+typedef struct
+{
+    TAICalc_StatChangeRow PartyA <name = "Party, stat group A", comment = "Rows 0/1 by stage (attack-type changes). Value / 100 = multiplier (0x1400D09A0).">;
+    TAICalc_StatChangeRow EnemyA <name = "Enemy, stat group A">;
+    TAICalc_StatChangeRow PartyB <name = "Party, stat group B", comment = "Rows 2/3: defense-type (stage inverted) and hit/evasion-type changes.">;
+    TAICalc_StatChangeRow EnemyB <name = "Enemy, stat group B">;
 } TAICalc_Segment6;
 
 typedef struct
 {
-    f32 Unknown;
+    f32 Multiplier[ 21 ] <comment = "Catch-up EXP: index = protagonist level - member level + 10, clamped 0..20 (0x140100F50). Vanilla 1.0 .. 1.7 for members 3-10 levels behind. Skipped by ENCOUNT flag NoCatchUpExp.">;
 } TAICalc_Segment7;
 
 typedef struct
 {
-    f32 Unknown;
+    u8 Value[ 6 ] <comment = "Only for ENCOUNT flag bit13: index = highest defeated enemy level - leader level, clamped from 0. Stored in the post-battle result (0x1400B46B8). Vanilla 1..6.">;
 } TAICalc_Segment8;
+
+string AICondName( uint op )
+{
+    switch ( op )
+    {
+        case 0: return "none";
+        case 1: return "MYHP";
+        case 2: return "MYMP";
+        case 3: return "FRHP";
+        case 4: return "ENHP";
+        case 5: return "ENHP_O";
+        case 6: return "MYLV_O";
+        case 7: return "FRLV_O";
+        case 8: return "ENLV_O";
+        case 9: return "FRCNT";
+        case 10: return "ENCNT";
+        case 11: return "MYBAD";
+        case 12: return "FRBAD";
+        case 13: return "ENBAD";
+        case 14: return "ENBAD_ALL";
+        case 15: return "FRID";
+        case 16: return "ENID";
+        case 17: return "FRHOJO";
+        case 18: return "ENHOJO";
+        case 19: return "ESCAPE";
+        case 20: return "SUMMON";
+        case 21: return "SENSEI";
+        case 22: return "MYHANSYA";
+        case 23: return "MYKYUSYU";
+        case 24: return "MYMUKOU";
+        case 25: return "MYWEAK";
+        case 26: return "FRHANSYA";
+        case 27: return "ENHANSYA";
+        case 28: return "FRKYUSYU";
+        case 29: return "ENKYUSYU";
+        case 30: return "FRMUKOU";
+        case 31: return "ENMUKOU";
+        case 32: return "FRWEAK";
+        case 33: return "ENWEAK";
+        case 34: return "MYUSEATTR";
+        case 35: return "FRUSEATTR";
+        case 36: return "ENUSEATTR";
+        case 37: return "MYUSESKIL";
+        case 38: return "FRUSESKIL";
+        case 39: return "ENUSESKIL";
+        case 40: return "MYGROUP";
+        case 41: return "FRGROUP";
+        case 42: return "ENGROUP";
+        case 43: return "TURN";
+        case 44: return "TURN_O";
+        case 45: return "MYHREC";
+        case 46: return "MORE";
+        case 47: return "FRHANSYA_ST";
+        case 48: return "ENHANSYA_ST";
+        case 49: return "FRKYUSYU_ST";
+        case 50: return "ENKYUSYU_ST";
+        case 51: return "FRMUKOU_ST";
+        case 52: return "ENMUKOU_ST";
+        case 53: return "FRWEAK_ST";
+        case 54: return "ENWEAK_ST";
+        case 55: return "MYID";
+        case 56: return "FRALLHP";
+        case 57: return "ENALLHP";
+        case 58: return "MYABLESKIL";
+        case 59: return "ENWEAK_PAI";
+        case 60: return "ENWEAK_ST_PAI";
+        case 61: return "ENWEAK_DW_PAI";
+        case 62: return "MYATTRSKIL";
+        case 63: return "MYNOMAL";
+        case 64: return "ENNOMAL";
+        case 65: return "ENNOMAL_ST";
+        case 66: return "ENNOMAL_DW";
+        case 67: return "ANALYZE";
+        case 68: return "DOWN";
+        case 69: return "SLIP";
+        case 70: return "ENOVERLV";
+        case 71: return "MYHOJO";
+        case 72: return "MYTAISEI";
+        case 73: return "FRTAISEI";
+        case 74: return "ENTAISEI";
+        case 75: return "MYNOTNOMAL";
+        case 76: return "ENNOTNOMAL";
+        case 77: return "MYWALL";
+        case 78: return "FRALLSP";
+        case 79: return "ENALLHAVESKIL";
+        case 80: return "MYBADOFF";
+        case 81: return "MYNOBADOFF";
+        case 82: return "AI";
+        default: return Str( "op%d", op );
+    }
+}
+
+string AITargetName( uint op )
+{
+    switch ( op )
+    {
+        case 0: return "AI";
+        case 1: return "HPMIN";
+        case 2: return "LVMIN";
+        case 3: return "MPMAX";
+        case 4: return "BAD";
+        case 5: return "NOTBAD";
+        case 6: return "ID";
+        case 7: return "MINE";
+        case 8: return "MYAI";
+        case 9: return "HANSYA";
+        case 10: return "KYUSYU";
+        case 11: return "MUKOU";
+        case 12: return "WEAK";
+        case 13: return "NOTHANSYA";
+        case 14: return "NOTKYUSYU";
+        case 15: return "NOTMUKOU";
+        case 16: return "NOTWEAK";
+        case 17: return "AI_REV";
+        case 18: return "APPOINT";
+        case 19: return "DOWN";
+        case 20: return "STAND";
+        case 21: return "HANSYA_ST";
+        case 22: return "KYUSYU_ST";
+        case 23: return "MUKOU_ST";
+        case 24: return "WEAK_ST";
+        case 25: return "NOTHANSYA_ST";
+        case 26: return "NOTKYUSYU_ST";
+        case 27: return "NOTMUKOU_ST";
+        case 28: return "NOTWEAK_ST";
+        case 29: return "HANSYA_DW";
+        case 30: return "KYUSYU_DW";
+        case 31: return "MUKOU_DW";
+        case 32: return "WEAK_DW";
+        case 33: return "NOTID";
+        case 34: return "RND";
+        case 35: return "HOJO";
+        case 36: return "NOTHOJO";
+        case 37: return "NOTNOMAL";
+        case 38: return "NOMAL";
+        case 39: return "HPMAX";
+        default: return Str( "op%d", op );
+    }
+}
 
 typedef struct
 {
-	u8 Unknown0;
-	u8 Unknown1;
-	AIFunctions Unknown2 <name = "Which AI function to use">;
-	u8 Unknown4;
-	u8 Unknown5;
-	u8 Unknown6;
-	u8 Unknown7;
-	u8 Unknown8;
-	u8 Unknown9;
-	u8 Unknown10;
-	u8 Unknown11;
-	u8 Unknown12;
-	u8 Unknown13;
-	u8 Unknown14;
-	u8 Unknown15;
-	u8 Unknown16;
-	u8 Unknown17;
-	u8 Unknown18;
-	u8 Unknown19;
-	u8 Unknown20;
-	u8 Unknown21;
-	u8 Unknown22;
-	u8 Unknown23;
-	u8 Unknown24;
-	u8 Unknown25;
-	u8 Unknown26;
-	u8 Unknown27;
-	u8 Unknown28;
-	u8 Unknown29;
-	u8 Unknown30;
-	u8 Unknown31;
-	u8 Unknown32;
-	u8 Unknown33;
-	u8 Unknown34;
-	u8 Unknown35;
-	u8 Unknown36;
-	u8 Unknown37;
-	u8 Unknown38;
-	u8 Unknown39;
-	u8 Unknown40;
-	u8 Unknown41;
-	u8 Unknown42;
-	u8 Unknown43;
-	u16 Unknown44 <name = "Chance to use skill">;
-	BattleSkill Unknown46 <name = "Skill">;
-	u8 Unknown47;
-	u8 Unknown48;
-	u16 Unknown49 <name = "Unknown Data">;
-	u16 Unknown51 <name = "Chance to use skill">;
-	BattleSkill Unknown53 <name = "Skill">;
-	u8 Unknown55;
-	u8 Unknown56;
-	u16 Unknown57 <name = "Unknown Data">;
-	u16 Unknown59 <name = "Chance to use skill">;
-	BattleSkill Unknown61 <name = "Skill">;
-	u8 Unknown63;
-	u8 Unknown64;
-	u8 Unknown65;
-	u8 Unknown66;
-	u16 Unknown67 <name = "Chance to use skill">;
-	BattleSkill Unknown69 <name = "Skill">;
-	u8 Unknown71;
-	u8 Unknown72;
-	u8 Unknown73;
-	u8 Unknown74;
-	u16 Unknown75 <name = "Chance to use skill">;
-	BattleSkill Unknown77 <name = "Skill">;
-	u8 Unknown79;
-	u8 Unknown80;
-	u8 Unknown81;
-	u8 Unknown82;
-	u16 Unknown83 <name = "Chance to use skill">;
-	BattleSkill Unknown85 <name = "Skill">;
-	u8 Unknown87;
-	u8 Unknown88;
-	u16 Unknown89 <name = "Unknown Data">;
-	u16 Unknown91 <name = "Chance to use skill">;
-	BattleSkill Unknown93 <name = "Skill">;
-	u8 Unknown95;
-	u8 Unknown96;
-	u16 Unknown97 <name = "Unknown Data">;
-	u16 Unknown99 <name = "Chance to use skill">;
-	BattleSkill Unknown101 <name = "Skill">;
-	u8 Unknown103;
-	u8 Unknown104;
-	u8 Unknown105;
-	u8 Unknown106;
-	u16 Unknown107 <name = "Chance to use skill">;
-	BattleSkill Unknown109 <name = "Skill">;
-	u8 Unknown111;
-	u8 Unknown112;
-	u8 Unknown113;
-	u8 Unknown114;
-	u8 Unknown115;
-	u8 Unknown116;
-	u8 Unknown117;
-	u8 Unknown118;
-	u8 Unknown119;
-	u8 Unknown120;
-	u8 Unknown121;
-	u8 Unknown122;
-	u16 Unknown123 <name = "Chance to use skill">;
-	BattleSkill Unknown126 <name = "Skill">;
-	u8 Unknown127;
-	u8 Unknown128;
-	u16 Unknown129 <name = "Unknown Data">;
-	u16 Unknown131 <name = "Chance to use skill">;
-	BattleSkill Unknown133 <name = "Skill">;
-	u8 Unknown135;
-	u8 Unknown136;
-	u16 Unknown137 <name = "Unknown Data">;
-	u16 Unknown139 <name = "Chance to use skill">;
-	BattleSkill Unknown141 <name = "Skill">;
-	u8 Unknown143;
-	u8 Unknown144;
-	u8 Unknown145;
-	u8 Unknown146;
-	u8 Unknown147;
-	u8 Unknown148;
-	u8 Unknown149;
-	u8 Unknown150;
-	u8 Unknown151;
-	u8 Unknown152;
-	u8 Unknown153;
-	u8 Unknown154;
-	u8 Unknown155;
-	u8 Unknown156;
-	u8 Unknown157;
-	u8 Unknown158;
-	u8 Unknown159;
-	u8 Unknown160;
-	u8 Unknown161;
-	u8 Unknown162;
-} TAICalc_Generic_Enemy_AI;
+    uint Arg : 24 <name = "Argument">;
+    uint Op : 8 <name = "Condition op", comment = "Index into the condition table at 0x140AF97B0 (names MYHP, ENHP, TURN ...). 0 = none (false).">;
+} TAICond <read = Str( "%s(%d)", AICondName( this.Op ), this.Arg )>;
+
+typedef struct
+{
+    uint Arg : 24 <name = "Argument">;
+    uint Op : 8 <name = "Target op", comment = "Index into the target table at 0x140AF9F60 (AI, HPMIN, WEAK, ...). If it returns 0 the default target routine is used.">;
+} TAITarget <read = Str( "%s(%d)", AITargetName( this.Op ), this.Arg )>;
+
+typedef struct
+{
+    TAICond Cond[ 3 ] <name = "Conditions c0..c2">;
+    u8 Result[ 8 ] <name = "Result table", comment = "Checked in order: [0] c0&c1&c2, [1] c0&c1, [2] c0&c2, [3] c1&c2, [4] c0, [5] c1, [6] c2, [7] always. First entry that applies and is not 8 = action group to use. 8 = skip.">;
+} TAICondSet <read = Str( "%s %s %s", AICondName( this.Cond[0].Op ), AICondName( this.Cond[1].Op ), AICondName( this.Cond[2].Op ) )>;
+
+typedef struct
+{
+    u8 Chance <name = "Weight (%)">;
+    u8 Unused;
+    u16 Action <name = "Skill / action", format = hex, comment = "0x0xxx skill id; 0x1xxx use item (low 12 bits); 0x2xxx type-7 action; 0x8000 Attack; 0x8001-0x800A special actions (0x8005 = nothing) (0x1400697F0).">;
+    TAITarget Target <name = "Target">;
+} TAIAction <read = Str( "%d%% 0x%X %s", this.Chance, this.Action, AITargetName( this.Target.Op ) )>;
+
+typedef struct
+{
+    TAIAction Entry[ 5 ] <comment = "Weighted random pick by Chance.">;
+} TAIActionGroup;
+
+// File segment 8: one 0xA4 entry per enemy unit id. Built-in AI used when ProcIndex is 0 (0x140069DD0).
+typedef struct
+{
+    u8 Unknown0 <comment = "Not read by the AI dispatch. 1 on 109 vanilla units.">;
+    u8 Unknown1 <comment = "Not read. 0 in vanilla.">;
+    AIFunctions ProcIndex <name = "Enemy AI script procedure", comment = "Procedure index in the Enemy_AI flow script (file segment 10). 0 = use the built-in tables below (0x14006A0D0).">;
+    TAICondSet CondSet[ 2 ] <name = "Condition sets", comment = "Checked in order; the first result that is not 8 picks the action group. None -> group 0 (0x140069B80).">;
+    TAIActionGroup Group[ 3 ] <name = "Action groups">;
+} TAICalc_Generic_Enemy_AI <read = EnumToString( this.ProcIndex )>;
 
 // Encounter
 typedef struct
 {
     Encounter_Flags Flags <name = "Flags">;
-    u16 Field04;
-    u16 Field06;
+    u16 Field04 <comment = "No reader found. 0 in vanilla except encounter 941 (688).">;
+    u16 Field06 <comment = "No reader found. 0 in vanilla except encounter 941 (1).">;
     BattleUnit Units[ 5 ] <name = "Battle Units">;
     u16 FieldId <name = "Field ID">;
     u16 RoomId <name = "Room ID">;
@@ -556,7 +632,7 @@ typedef struct
 // Unit table
 typedef struct
 {
-    b16 Flags <name = "Flags">;
+    TUnitFlags Flags <name = "Flags">;
     ArcanaID Arcana <name = "Arcana">;
     u8 Level <name = "Level">;
     u16 Hp <name = "HP">;
@@ -1307,11 +1383,11 @@ typedef struct( TableSegmentType _type )
             break;
 			
 		case TableSegmentType_AICalc_Player_AI:
-            byte Data[ Size ];
+            byte Data[ Size ] <comment = "FLW0 flow script for party AI (tactics); procedure = tactic index.">;
             break;
 		
 		case TableSegmentType_AICalc_Enemy_AI:
-            byte Data[ Size ];
+            byte Data[ Size ] <comment = "FLW0 flow script for enemy AI; procedure = Generic_Enemy_AI.ProcIndex.">;
             break;
 
         case TableSegmentType_Encounter:
@@ -1323,7 +1399,7 @@ typedef struct( TableSegmentType _type )
             break;	
 		
 		case TableSegmentType_EncounterSegment2:
-            byte Data[ Size ];
+            byte Data[ Size ] <comment = "200 bytes, all 0 in vanilla and Nightmare. P4G.exe never reads this segment pointer (only the loader descriptor 0x140B031B8). Unused.">;
             break;	
 			
 		case TableSegmentType_EncounterSegment3:

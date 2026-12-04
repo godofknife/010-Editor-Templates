@@ -1,0 +1,10 @@
+//------------------------------------------------
+//      File: p5r_FTD_cmpQuestTargetName.bt
+//   Purpose: Persona 5 Royal cmpQuestTargetName.ctd (loose file, e.g. for FEmulator).
+//            Game path: EN.CPK\INIT\CMPTABLE.BIN > cmpQuestTargetName.ctd
+//            Field names and notes: Persona_5R_FTD.bt / Persona_5R_FTD_auto.bt
+//  Category: Game
+// File Mask: cmpQuestTargetName.ctd
+//------------------------------------------------
+#define FTD_TABLE_NAME "cmpQuestTargetName"
+#include "Persona_5R_FTD.bt"

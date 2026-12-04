@@ -1,0 +1,277 @@
+//------------------------------------------------
+//--- 010 Editor v8.0 Binary Template
+//
+//      File: SKILL_EXTRA.bt
+//   Purpose: P5R2 SKILL_EXTRA.TBL (new skills 1057-2056, read by p5rpc.p5r2.skillexpand).
+//            Same rows and field names as p5r_tbl.bt (SKILL.TBL): Skill Elements + Active Skill Data.
+//            The two structs below are copied as-is from p5r_tbl.bt; copy them again if you change them there.
+//            Keep this file next to p5r_enums.bt (templates folder).
+//  Category: Persona 5 Royal
+// File Mask: SKILL_EXTRA.TBL
+//------------------------------------------------
+typedef ubyte u8;
+typedef short s16;
+typedef ushort u16;
+typedef uint u32;
+typedef float f32;
+
+enum<byte>bool
+{
+    False = 0,
+    True = 1,
+};
+
+#include "p5r_enums.bt"
+
+// Skill
+typedef struct
+{
+    ElementalType Element <name = "Elemental Type">;
+    Skill_PassiveOrActive PassiveOrActive <name = "Passive or Active?", comment = "Must be set correctly for the element icon to appear properly, even though it's otherwise redundant">;
+    u8 InheritableSkill <name = "Skill Rank (Inheritable)", comment = "Put 1 until 8 for Inheritable skill. 0 if you don't want to. EXE: used as a rank: FUN_140EE4FF0 takes the max over a Persona's 8 skills; FUN_140ED2DE0 / FUN_140EE1220 pick a random skill with the SAME rank. Vanilla: Agilao 3, Agidyne 5, Megidolaon 8.">;
+    u8 Unknown <name = "Unknown", comment = "1 on 37 passives. No code reads found.">;
+    u32 Unknown <name = "Unused", comment = "Byte-swapped by the parser, 0 in all rows, no reads.">;
+} TSkill_Elements <name = "Skill Elements">;
+
+typedef struct()
+{
+    //u8 Unknown <name = "Unknown", comment = "Technically part of flags as it's a uint, but this byte is unused">;
+    //Skill_Condition Condition <name = "Condition Usage", comment = "Must be accompanied with Value 8 in Caster Effect 2">;
+    //Skill_CasterEffect1 CasterEffect1 <name = "Caster Effect", comment = "Needs more testing">;
+    //Skill_CasterEffect2 CasterEffect2 <name = "Caster Effect", comment = "Needs more testing">;
+    struct
+        {
+            u8 Unknown <name = "Unknown", comment = "Technically part of flags as it's a uint, but this byte is unused">;
+
+            bool Unknown : 1;
+            bool Unknown : 1;
+            bool Unknown : 1;
+            bool UsableOnlyInAmbsuh : 1 <name = "Usable only in ambush (bit20)", comment = "EXE: FUN_140D52FC0 skips the 0..60 clamp of its computed value when set. Name not confirmed by code.">;
+            bool UnknownItemAndInstantKillEffectsRelated : 1 <name = "Ailment Is Main Effect (bit19)", comment = "EXE: FlowScript AI_ACT_BADSKILL picks skills with this bit; FUN_140D6F2B0 rolls ailments only when set. Hama, Mudo, Dazzler...">;
+            bool UnknownForNormalAction : 1 <name = "Normal Attack Type (bit18)", comment = "EXE: FUN_140D4EE50 weapon-ailment path (with bit1). Attack, guns.">;
+            bool UnknownForExplosionSkill : 1 <name = "Ally-Assist Type (bit17)", comment = "EXE: battle flow FUN_1406D5200, FUN_1406ED3E0, FUN_14080A0D0, FUN_14080B610. Sacrificial Offerings, Avenge Me!">;
+            bool UnknownShowtimeRelated : 1 <name = "Unison / Showtime (bit16)", comment = "EXE: 6 battle-flow reads (FUN_1406B5300, FUN_1406B7060, FUN_1406D5200, FUN_1406ED3E0, FUN_1407167A0, FUN_1407519B0).">;
+
+            bool Unknown : 1;
+            bool Unknown : 1;
+            bool UnknownStealInfoRelated : 1;
+            bool Unknown : 1;
+            bool Unknown : 1;
+            bool ReduceOwnHPToOne : 1 <name = "Reduce caster's HP to 1 (bit10)", comment = "EXE: FUN_140D6F8C0 sets the caster state when bit0 is clear and this is set. Sacrificial Spirit, Recarmdra, Termination Protocol.">;
+            bool UseRangedWeapon : 1 <name = "Modified by ranged weapon", comment = "If Modified by weapon is set, this changes the weapon modifying the skill to ranged weapon">;
+            bool UnknownSpecialMoveRelated : 1;
+
+            bool UnknownSaeRouletteRelated : 1;
+            bool UnknownFollowUpRelated : 1;
+            bool UnknownSaeRouletteRelated2 : 1;
+            bool UsePercentSPCost : 1 <name = "Percent SP cost">;
+            bool UnknownSupportRelated : 1;
+            bool UnknownSummonRelated : 1;
+            bool UseWeapon : 1 <name = "Modified by weapon", comment = "The skill's element and other values are modified by equipped melee weapon">;
+            bool KillCasterAfterUse : 1 <name = "Kill caster after use (bit0)", comment = "EXE: FUN_140D52C80: an HP-cost skill stays usable when HP is at or below the cost only if this is set.">;
+        } Flags <name = "Flags">;
+
+    u8 Unknown <name = "Area Type high byte", comment = "EXE: +0x4 is a u16 with Area Type (the parser swaps it). Always 0.">;
+    Skill_AreaType PlaceUsage <name = "Area Type", comment = "Determine if it is usable in battle, field, or both">;
+    Skill_DamageStat DamageStat <name = "Damage Stat", comment = "Determines which stat is used to determine damage">;
+    Skill_CostType CostType <name = "Cost Type">;
+    u16 SkillCost <name = "Skill Cost", comment = "% of max HP or fixed amount of SP">;
+    // EXE: +0xA is ONE u16 (parser swaps it). Cost functions FUN_140D4E340 / FUN_140D52120:
+    //   cost = SkillCost (or SkillCost% of max HP/SP) + this value.
+    // The old template split it into 'Add 256 SP Cost' (high byte) and 'Physical or Magic?' (low byte, 1 on HP-cost skills = +1 HP).
+    u16 FlatCostAdd <name = "Flat Cost Added", comment = "Added after the percent cost. Old names: high byte 'Add 256 SP Cost for every 1 value', low byte 'Physical or Magic?'.">;
+    Skill_NumberOfTargets NumberOfTargets <name = "Number of Targets">;
+
+    struct
+        {
+            byte : 6;
+            bool Enemies : 1 <name = "Enemies">;
+            bool Allies : 1 <name = "Allies">;
+        } ValidTargets <name = "Valid Targets">;
+    
+    Skill_TargetRestrictions TargetRestrictions <name = "Additional Target Restrictions">;
+    u8 Unknown <name = "Unused +0xF", comment = "0 in all rows, no reads found">;
+    u32 Unknown <name = "Target State Mask", format=hex, comment = "EXE: target list builders FUN_140A61370, FUN_140AF2AF0, FUN_140753940. Bit n = ailment n (same numbering as the ailment lists). A target with a set state is skipped; cure skills use it to pick who has the ailment. Bit 19 clear = may target knocked-out units. Most skills 0x00080000; Recarm 0xFFF7FFFF.">;
+    u8 Accuracy <name = "Accuracy">;
+    u8 MinHits <name = "Minimum Number of Hits">;
+    u8 MaxHits <name = "Maximum Number of Hits">;
+    Skill_HPEffect HPEffect <name = "Damage/Healing Type for HP">;
+    u16 BaseDamage <name = "Base Damage to HP">;
+
+    //Skill_SPEffect SPEffect <name = "Damage/Healing Type for SP">;
+    enum<ubyte>
+        {
+            NoDamageOrHealingToSP = 0,
+            DamageSP = 1,
+            HealSP = 2,
+            SetSP = 3,
+            DamageExactSP = 4,
+            HealExactSP = 5,
+            DamageSPWith50BaseDamage = 6,
+            HealSPWith50BaseHealing = 7,
+            DamagePercentCurrentSP = 8,
+            HealPercentCurrentSP = 9,
+            DamagePercentMaxSP = 10,
+            HealPercentMaxSP = 11,
+            DrainSP = 12,
+            DrainExactSP = 13,
+            UnusedDefaultsToDamageSP = 14,
+            HealUpToSPAmountBasedOnChance = 15,
+            DamageSPBasedOnHealthyPartyMembers = 16
+        } SPEffect <name = "Damage/Healing Type for SP">;
+
+
+    u8 Unknown <name = "Unused +0x1B", comment = "0 in all rows, no reads found">;
+    u16 SPAmount <name = "SP amount">;
+    Skill_ApplyOrCureEffect ApplyOrCureEffect <name = "Apply or Cure Effect?", comment = "Ignore resistance works 100% for Physical. Magic including Light, Dark, Almighty can only Semi Pierce (NULL, DRAIN, REPEL can't be pierced)">;
+    u8 SecondaryEffectChance <name = "Effect Chance">;
+
+    u8 Unknown <name = "Ailment bits 24-31", comment = "High byte of the u32 ailment mask. EXE: FUN_140D6F2B0 loops bits 0-23 only.">;
+    struct
+        {
+            bool Counter : 1 <name = "Counter? Flag 23", comment = "it may be possibly counter mode exclusive to Yaldabaoth">;
+            bool Mouse : 1 <name = "Mouse Flag 22", comment = "Only affects the Phantom Thieves">;
+            bool Gluttony : 1 <name = "Gluttony? Flag 21", comment = "it may be possibly Gluttony ailment exclusive to Yaldabaoth">;
+            bool KnockDown : 1 <name = "Knock Down Flag 20">;
+            bool Unconscious : 1 <name = "Unconscious Flag 19">;
+            bool WeakToAllElements : 1 <name = "Weak to all Elements Flag 18", comment = "Shock,Knockdown,Sleep,Hunger,Forget,Fear,Confuse,Weak,Despair can be combined into 1 single ailment">;
+            bool Jealousy : 1 <name = "Jealousy Flag 17">;
+            bool Wrath : 1 <name = "Wrath Flag 16">;
+        } Effect1 <name = "Ailment List 1">;
+
+    struct
+        {
+            bool Lust : 1 <name = "Lust Flag 15", comment = "Lust, Rage, Berserk can be combined into 1 single ailment">;
+            bool Panic : 1 <name = "Panic Flag 14", comment = "Will cause Shadows to run away">;
+            bool Berserk : 1 <name = "Berserk Flag 13", comment = "Visual effect only. Also, Lust, Rage, Berserk can be combined into 1 single ailment">;
+            bool Desparation : 1 <name = "Desparation Flag 12", comment = "Attack up, Defense down; not affected by other buffs/debuffs">;
+            bool Brainwash : 1 <name = "Brainwash Flag 11">;
+            bool Despair : 1 <name = "Despair Flag 10", comment = "Sleep,Hunger,Forget,Fear,Confuse,Weak,Despair can be combined into 1 single ailment">;
+            bool Rage : 1 <name = "Rage Flag 9", comment = "Lust, Rage, Berserk can be combined into 1 single ailment">;
+            bool Sleep : 1 <name = "Sleep Flag 8", comment = "Sleep,Hunger,Forget,Fear,Confuse,Weak,Despair can be combined into 1 single ailment">;
+        } Effect2 <name = "Ailment List 2">;
+
+    struct
+        {
+            bool Hunger : 1 <name = "Hunger Flag 7", comment = "Sleep,Hunger,Forget,Fear,Confuse,Weak,Despair can be combined into 1 single ailment">;
+            bool Forget : 1 <name = "Forget Flag 6", comment = "Sleep,Hunger,Forget,Fear,Confuse,Weak,Despair can be combined into 1 single ailment">;
+            bool Fear : 1 <name = "Fear Flag 5", comment = "Sleep,Hunger,Forget,Fear,Confuse,Weak,Despair can be combined into 1 single ailment">;
+            bool Confuse : 1 <name = "Confuse Flag 4", comment = "Sleep,Hunger,Forget,Fear,Confuse,Weak,Despair can be combined into 1 single ailment">;
+            bool Dizzy : 1 <name = "Dizzy Flag 3", comment = "Dizzy, Weakness and Knockdown can be combined into 1 single ailment">;
+            bool Shock : 1 <name = "Shock Flag 2", comment = "Shock, Weakness and Knockdown can be combined into 1 single ailment">;
+            bool Freeze : 1 <name = "Freeze Flag 1", comment = "Burn and Freeze can be combined into 1 single ailment">;
+            bool Burn : 1 <name = "Burn Flag 0", comment = "Burn and Freeze can be combined into 1 single ailment">;
+        } Effect3 <name = "Ailment List 3">;
+
+    struct
+        {
+            bool CoverPsy : 1 <name = "Cover Psy Weakness Flag 63", comment = "Changes innate Psy weakness to neutral">;
+            bool CoverNuke : 1 <name = "Cover Nuke Weakness Flag 62", comment = "Changes innate Nuke weakness to neutral">;
+            bool CoverWind : 1 <name = "Cover Wind Weakness Flag 61", comment = "Changes innate Wind weakness to neutral">;
+            bool CoverElec : 1 <name = "Cover Electric Weakness Flag 60", comment = "Changes innate Electric weakness to neutral">;
+            bool CoverIce : 1 <name = "Cover Ice Weakness Flag 59", comment = "Changes innate Ice weakness to neutral">;
+            bool CoverFire : 1 <name = "Cover Fire Weakness Flag 58", comment = "Changes innate Fire weakness to neutral">;
+            bool InstakillShield : 1 <name = "Instakill Shield Flag 57", comment = "Blocks one instakill attack">;
+            bool BreakMagicShield : 1 <name = "Break Magic Shield Flag 56", comment = "Breaks magic-reflecting shields like Makarakarn">;
+        } Effect4 <name = "Effect List 1">;
+
+    struct
+        {
+            bool BreakPhysicalShield : 1 <name = "Break Physical Shield Flag 55", comment = "Breaks physical-reflecting shields like Tetrakarn">;
+            bool AilmentSusceptibility : 1 <name = "Ailment Susceptibility Flag 54", comment = "increases the likelihood of recieving effects from Effect Lists 2 and 3">;
+            bool NegatePsyResist : 1 <name = "Negate Psy Resistance Flag 53", comment = "Changes innate Psy resistance to neutral; does not override Cover Weakness effects from Effect List 4">;
+            bool NegateNukeResist : 1 <name = "Negate Nuke Resistance Flag 52", comment = "Changes innate Nuke resistance to neutral; does not override Cover Weakness effects from Effect List 4">;
+            bool NegateWindResist : 1 <name = "Negate Wind Resistance Flag 51", comment = "Changes innate Wind resistance to neutral; does not override Cover Weakness effects from Effect List 4">;
+            bool NegateElecResist : 1 <name = "Negate Electric Resistance Flag 50", comment = "Changes innate Electric resistance to neutral; does not override Cover Weakness effects from Effect List 4">;
+            bool NegateIceResist : 1 <name = "Negate Ice Resistance Flag 49", comment = "Changes innate Ice resistance to neutral; does not override Cover Weakness effects from Effect List 4">;
+            bool NegateFireResist : 1 <name = "Negate Fire Resistance Flag 48", comment = "Changes innate Fire resistance to neutral; does not override Cover Weakness effects from Effect List 4">;
+        } Effect5 <name = "Effect List 2">;
+
+    struct
+        {
+            bool MagicShield : 1 <name = "Magic Shield Flag 47", comment = "Reflects the next magic attack received">;
+            bool PhysicalShield : 1 <name = "Physical Shield Flag 46", comment = "Reflects the next physical attack received">;
+            bool CritWayUp : 1 <name = "Critical Chance Way Up Flag 45">;
+            bool CritUp : 1 <name = "Critical Chance Up Flag 44">;
+            bool RemoveDebuffs : 1 <name = "Remove Debuffs Flag 43", comment = "Removes stat-lowering debuffs from the Buff/Debuff List">;
+            bool RemoveBuffs : 1 <name = "Remove Buffs Flag 42", comment = "Removes stat-raising buffs from the Buff/Debuff List">;
+            bool Concentrate : 1 <name = "Concentrate Flag 41", comment = "Next Magic-based attack deals 2.5x damage">;
+            bool Charge : 1 <name = "Charge Flag 40", comment = "Next Strength-based attack deals 2.5x damage">;
+        } Effect6 <name = "Effect List 3">;
+
+    struct
+        {
+            bool AccuracyDown : 1 <name = "Accuracy Down Flag 39">;
+            bool AccuracyUp : 1 <name = "Accuracy Up Flag 38">;
+            bool DefenseDown : 1 <name = "Defense Down Flag 37">;
+            bool DefenseUp : 1 <name = "Defense Up Flag 36">;
+            bool EvasionDown : 1 <name = "Evasion Down Flag 35">;
+            bool EvasionUp : 1 <name = "Evasion Up Flag 34">;
+            bool AttackDown : 1 <name = "Attack Down Flag 33">;
+            bool AttackUp : 1 <name = "Attack Up Flag 32">;
+        } BuffDebuff <name = "Buffs and Debuffs">;
+
+    u16 BattleMessage <name = "Battle Message", comment = "This is only working with CBT mod. This will allow you use to battle message from DatJyokoHelp file">;
+	u8 UnknownR <name = "Effect Mask 2 bits 8-15", comment = "+0x28 is one u32 for the game (parser swaps it). Bits 0-1 are mapped by FUN_140D7CEB0 mode 1; bits 16-31 = Battle Message (CBT).">;
+    Skill_OtherEffect OtherBuff <name = "Other Buffs", comment = "Put 2 to make All Barriers that Drains">;
+    Skill_ExtraEffect ExtraEffect <name = "Extra Effects", comment = "Ignore resistance works 100% for Physical. Magic including Light, Dark, Almighty can only Semi Pierce (NULL, DRAIN, REPEL can't be pierced).">;
+    u8 CritChance <name = "Crit Chance", comment = "Only works for Physical or Gun skills">;
+    u8 ForItem <name = "For Item?", comment = "Not sure what this does since it has 20 value on Firecracker, Magatama item. No read found in the 305 known reads of this table (obfuscated code may still read it).">;
+    u8 Unknown <name = "Unused +0x2F", comment = "0 in all rows, no reads found">;
+} TSkill_ActiveSkillData <name="Active Skill Data">;
+
+// ---------------- SKILL_EXTRA.TBL ----------------
+// Header (32 bytes) written by skill_extra.py; the mod checks it, do not edit.
+// Then one Skill Elements row per ID 1057-2056, then one Active Skill Data row per ID 1201-2056.
+// Rows show their skill ID: Skill[0] in Skill Elements is ID 1057, Skill[0] in Active Skill Data is ID 1201.
+BigEndian();
+
+typedef struct
+{
+    char   Magic[8] <name = "Magic", comment = "P5R2SKEX">;
+    u32    Version <name = "Version">;
+    u16    FirstId <name = "First ID (Skill Elements)">;
+    u16    IdCount <name = "ID Count">;
+    u16    FirstActiveId <name = "First ID (Active Skill Data)">;
+    u16    ActiveCount <name = "Active Count">;
+    u8     Zero[12] <name = "Padding">;
+} TExtra_Header <name = "Header">;
+
+local int64 elemStart, activeStart;
+local int firstId, firstActiveId, i;
+
+string ExtraElemRead(TSkill_Elements &r)
+{
+    string s;
+    SPrintf(s, "ID %d  %s", (int)((startof(r) - elemStart) / 8) + firstId, EnumToString(r.Element));
+    return s;
+}
+
+string ExtraActiveRead(TSkill_ActiveSkillData &r)
+{
+    string s;
+    SPrintf(s, "ID %d  Power %d  Cost %d", (int)((startof(r) - activeStart) / 48) + firstActiveId, r.BaseDamage, r.SkillCost);
+    return s;
+}
+
+if (ReadString(0, 8) != "P5R2SKEX")
+{
+    Warning("Not a SKILL_EXTRA.TBL. Use p5r_tbl.bt for SKILL.TBL.");
+    return -1;
+}
+
+TExtra_Header Header;
+firstId = Header.FirstId;
+firstActiveId = Header.FirstActiveId;
+
+struct
+{
+    elemStart = FTell();
+    for (i = 0; i < Header.IdCount; i++) TSkill_Elements Skill <read = ExtraElemRead>;
+} SkillElements <name = "Skill Elements (ID 1057-2056)">;
+
+struct
+{
+    activeStart = FTell();
+    for (i = 0; i < Header.ActiveCount; i++) TSkill_ActiveSkillData Skill <read = ExtraActiveRead>;
+} ActiveSkillData <name = "Active Skill Data (ID 1201-2056)">;

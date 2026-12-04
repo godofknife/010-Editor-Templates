@@ -20,29 +20,28 @@ typedef struct
 
 typedef struct
 {
-	u16 field00;
+	// Layout from P5R.exe reader 0x140F30040 (see p5r_fclTable.bt for the full notes).
+	s8 RowType <name = "Row Type (-99 / 0x9D = end of this shop)">;
+	u8 field01;
 	ItemizationType Category : 4;
     ItemID ID : 12;
-	u8 startDay<name = "Availability Start Date Day">;
+	u8 field04;
 	u8 startMonth<name = "Availability Start Date Month">;
-	u8 endDay<name = "Availability End Date Day">;
+	u8 startDay<name = "Availability Start Date Day">;
 	u8 endMonth<name = "Availability End Date Month">;
-	u16 field08;
-	u16 field0A;
-	u16 field0C;
-	u16 field0E;
-	u16 field10;
-	u16 field12;
-	u16 field14;
-	u16 field16;
-	u16 field18;
-	u16 field1A;
-	u16 field1C;
-	u16 field1E;
-	u16 field20;
-	u16 PricePercentage <name = "Price Percentage">;
-	u16 field24;
-	u16 field26;
+	u8 endDay<name = "Availability End Date Day">;   // 3/31 = no end
+	u8 field09;
+	u8 InitialStock <name = "Initial Stock">;
+	s8 MaxStock <name = "Max Stock">;
+	u8 field0C;
+	s8 DayMode <name = "Day Mode (-1 = use Day Condition Mask)">;
+	u8 field0E[2];
+	u32 DayConditionMask <name = "Day Condition Mask", format=hex>;
+	u32 WeekdayMask <name = "Weekday Mask", format=hex>;
+	u32 RequiredFlag <name = "Required Flag (-1 = none)", format=hex>;
+	u8 field1C[4];
+	u32 PricePercentage <name = "Price Percentage">;
+	u8 field24[4];
 }PublicShop <size = 0x28, optimize=false>;
 
 SetBackColor( 0x880000 );

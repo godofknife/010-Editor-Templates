@@ -1,0 +1,10 @@
+//------------------------------------------------
+//      File: p5r_FTD_FLDSTATEONLY.bt
+//   Purpose: Persona 5 Royal FLDSTATEONLY.FTD (loose file, e.g. for FEmulator).
+//            Game path: BASE.CPK\FIELD\FTD\FLDSTATEONLY.FTD
+//            Field names and notes: Persona_5R_FTD.bt / Persona_5R_FTD_auto.bt
+//  Category: Game
+// File Mask: FLDSTATEONLY.FTD
+//------------------------------------------------
+#define FTD_TABLE_NAME "FLDSTATEONLY"
+#include "Persona_5R_FTD.bt"

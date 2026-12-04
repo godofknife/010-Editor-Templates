@@ -1,0 +1,10 @@
+//------------------------------------------------
+//      File: p5r_FTD_FLDASSISTLISTNAME_SOCIAL.bt
+//   Purpose: Persona 5 Royal FLDASSISTLISTNAME_SOCIAL.FTD (loose file, e.g. for FEmulator).
+//            Game path: EN.CPK\FIELD\FTD\FLDASSISTLISTNAME_SOCIAL.FTD
+//            Field names and notes: Persona_5R_FTD.bt / Persona_5R_FTD_auto.bt
+//  Category: Game
+// File Mask: FLDASSISTLISTNAME_SOCIAL.FTD
+//------------------------------------------------
+#define FTD_TABLE_NAME "FLDASSISTLISTNAME_SOCIAL"
+#include "Persona_5R_FTD.bt"

@@ -1,0 +1,10 @@
+//------------------------------------------------
+//      File: p5r_FTD_allAttrTable.bt
+//   Purpose: Persona 5 Royal allAttrTable.ftd (loose file, e.g. for FEmulator).
+//            Game path: EN.CPK\INIT\FCLTABLE.BIN > allAttrTable.ftd
+//            Field names and notes: Persona_5R_FTD.bt / Persona_5R_FTD_auto.bt
+//  Category: Game
+// File Mask: allAttrTable.ftd
+//------------------------------------------------
+#define FTD_TABLE_NAME "allAttrTable"
+#include "Persona_5R_FTD.bt"

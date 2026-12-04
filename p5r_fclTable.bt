@@ -1,0 +1,681 @@
+//------------------------------------------------
+//--- 010 Editor v17 Binary Template
+//
+//      File: p5r_fclTable.bt
+//   Purpose: Persona 5 Royal (PC) init/FCLTABLE.BIN and every FCL table (*.ftd) inside it.
+//            Works on the whole FCLTABLE.BIN archive or on one extracted .ftd.
+//  Category: Game
+// File Mask: fcltable.bin,*.ftd
+//
+// Source: P5R.exe (Steam). Field widths come from the game's per-table byte-swap
+// handlers (or from the data where the handler is VM-protected). Field meanings
+// come from the code that reads each table (loader 0x140EE8400 keeps table i at
+// 0x1428FFD30 + 8*i). Names marked "Unknown" were not traced; nothing is guessed
+// silently. Notes per table are in the comment above its struct.
+//
+// Conventions
+//   Item  : u16, top 4 bits = category (0 melee, 1 armor, 2 accessory, 3 consumable,
+//           4 key item, 5 material, 6 skill card, 7 outfit, 8 ranged), low 12 = ID.
+//   Flag  : u32 game bit flag (section in the top 4 bits). 0 = none.
+//   All data is big-endian except where a field says LittleEndian.
+//   Every entry is checked against the real entry size; a mismatch is printed
+//   and the rest of the entry is shown as Unparsed so later entries stay aligned.
+//------------------------------------------------
+
+#include "common/include.h"
+#include "Persona_5R_ENUMS_FTD.bt"   // BattleSkill, ItemType, FtdListType
+#include "p5r_personaenums.bt"       // PersonaID
+
+BigEndian();
+
+//------------------------------------------------
+// Shared small types
+//------------------------------------------------
+
+local int fclRow = 0;        // row index inside the current list (for read strings)
+local int fclShop = 0;       // shop number inside fclPublicShopItemTable / Prev
+local int fclBad = 0;        // entries whose parsed size != real size
+local int fclTables = 0;
+local int fclPer = 0;        // skills per band in fclCombCellMainSkill
+
+string FtdLower( string s )
+{
+    local int i;
+    local string r = "";
+    local string c;
+    for ( i = 0; i < Strlen( s ); i++ ) { SPrintf( c, "%c", ToLower( s[i] ) ); r += c; }
+    return r;
+}
+
+string FclItemName( u16 v )
+{
+    local string cat;
+    switch ( v >> 12 )
+    {
+        case 0: cat = "Melee";      break;
+        case 1: cat = "Armor";      break;
+        case 2: cat = "Accessory";  break;
+        case 3: cat = "Consumable"; break;
+        case 4: cat = "KeyItem";    break;
+        case 5: cat = "Material";   break;
+        case 6: cat = "SkillCard";  break;
+        case 7: cat = "Outfit";     break;
+        case 8: cat = "Ranged";     break;
+        default: cat = "Cat" + Str( "%d", v >> 12 ); break;
+    }
+    if ( v == 0 ) return "none";
+    return Str( "%s #%d (0x%04X)", cat, v & 0xFFF, v );
+}
+
+typedef u16 FclItem <read=FclItemRead, format=hex>;
+string FclItemRead( FclItem v ) { return FclItemName( v ); }
+
+typedef u32 FclFlag <read=FclFlagRead, format=hex>;
+string FclFlagRead( FclFlag v )
+{
+    if ( v == 0 ) return "none";
+    if ( v == 0xFFFFFFFF ) return "-1";
+    return Str( "0x%08X (section %d, bit %d)", v, v >> 28, v & 0x0FFFFFFF );
+}
+
+enum <u8> FclArcana
+{
+    Arc_None = 0, Arc_Fool = 1, Arc_Magician, Arc_HighPriestess, Arc_Empress, Arc_Emperor, Arc_Hierophant, Arc_Lovers,
+    Arc_Chariot, Arc_Justice, Arc_Hermit, Arc_Fortune, Arc_Strength, Arc_HangedMan, Arc_Death, Arc_Temperance, Arc_Devil, Arc_Tower,
+    Arc_Star, Arc_Moon, Arc_Sun, Arc_Judgement, Arc_Aeon, Arc_23, Arc_24, Arc_25, Arc_26, Arc_27,
+    Arc_28, Arc_Faith = 29, Arc_Councillor = 30
+};
+
+// Text entry (Atlus encoding; ASCII shows as text)
+typedef struct( u32 size )
+{
+    char Text[ size ];
+} FclText <read=FclTextRead>;
+string FclTextRead( FclText &t ) { return t.Text; }
+
+//------------------------------------------------
+// fclHelpTable_*: help menu pages. Title shown in the menu, MessageIndex = help BMD message.
+// Flag1/Flag2: bit flags (0 = none); which one gates the page was not traced.
+//------------------------------------------------
+typedef struct
+{
+    FclFlag Flag1;
+    FclFlag Flag2;
+    char    Title[ 128 ];
+    s16     MessageIndex;      // -1 = none
+    u16     Pad;
+} FclHelpPage <read=Str( "%s (msg %d)", Title, MessageIndex )>;
+
+//------------------------------------------------
+// Shops
+//------------------------------------------------
+
+// fclPublicShopItemTable / fclPublicShopItemPrevTable: all shop lineups in one list.
+// A row with RowType 0x9D (-99) ends the current shop; the next row starts the next shop.
+// Reader 0x140F30040 (build lineup), stock 0x140F30AC0.
+typedef struct
+{
+    s8      RowType;            // 1 normal; -99 (0x9D) = end of this shop; other negatives use defaults
+    u8      Unknown01;
+    FclItem Item;
+    u8      Unknown04;
+    u8      StartMonth;         // availability window, inclusive
+    u8      StartDay;
+    u8      EndMonth;           // 3/31 = no end
+    u8      EndDay;
+    u8      Unknown09;
+    u8      InitialStock;       // stock when the lineup is first built
+    s8      MaxStock;           // stock is capped to this
+    u8      Unknown0C;
+    s8      DayMode;            // -1: use DayConditionMask; 4/5: special calendar condition
+    u8      Unknown0E[ 2 ];
+    u32     DayConditionMask <format=hex>;  // bit n = sold when calendar day-condition n (fn 0x140B6ECF0)
+    u32     WeekdayMask <format=hex>;       // bit n = sold on weekday index n
+    FclFlag RequiredFlag;       // -1 = no check; else sold only while this flag is set
+    u8      Unknown1C[ 4 ];
+    u32     PricePercent;       // 100 = normal price (game can change it at runtime)
+    u8      Unknown24[ 4 ];
+    local int Shop = fclShop;
+    if ( RowType == -99 ) fclShop++;
+} FclShopItem <read=FclShopItemRead>;
+string FclShopItemRead( FclShopItem &s )
+{
+    if ( s.RowType == -99 ) return Str( "shop %d: ---- end of shop ----", s.Shop );
+    return Str( "shop %d: %s  %d/%d-%d/%d  stock %d/%d  %d%%", s.Shop, FclItemName( s.Item ),
+        s.StartMonth, s.StartDay, s.EndMonth, s.EndDay, s.InitialStock, s.MaxStock, s.PricePercent );
+}
+
+// fclPublicShopDataTable: one row per shop name in fclPublicShopName.
+typedef struct
+{
+    u16 ShopBannerID;
+    u8  HideNameTag;
+    enum <u8> { Banner_Yen = 0, Shared_Points = 1, Shared_Casino = 2, Shared_Yen = 3, Shared_Yen_NoBack = 4 } ShopMode;
+} FclShopData <read=Str( "banner %d, mode %s", ShopBannerID, EnumToString( ShopMode ) )>;
+
+// fclPackageTable: furniture/item sets sold as one package (names in fclSetItemName).
+// Price is little-endian: the game never byte-swaps it.
+typedef struct
+{
+    struct { FclItem Item; u8 Count; u8 Pad; } Content[ 5 ] <read=Str( "%dx %s", Count, FclItemName( Item ) )>;
+    LittleEndian();
+    u32 Price;
+    BigEndian();
+} FclPackage <read=Str( "%s ... price %d", FclItemName( Content[0].Item ), Price )>;
+
+// fclPSTuriBoriTable (fishing pond prizes), fclPSCoinTable (coin prizes), fclPSVintageTable (vintage shop)
+typedef struct
+{
+    FclItem Item;
+    u8      Pad[ 2 ];
+    u32     Price;
+} FclPrize <read=Str( "%s for %d", FclItemName( Item ), Price )>;
+
+// fclMementosShopTable: Jose's shop.
+typedef struct
+{
+    u32     RequiresFlags;      // 1 = Flag1/Flag2 below are used
+    FclFlag Flag1;
+    FclFlag Flag2;
+    FclItem Item;
+    u16     Price;              // flowers
+    u32     Stock;              // 99 = effectively unlimited
+} FclMementosShop <read=Str( "%s  %d flowers  stock %d", FclItemName( Item ), Price, Stock )>;
+
+//------------------------------------------------
+// Takemi clinic / Iwai / misc
+//------------------------------------------------
+
+// fclInjectionTable: Takemi's injections (names in fclInjectionName). Reset at 0x140EE79D0.
+typedef struct
+{
+    s16     RequiredRank;       // Takemi confidant rank
+    u16     Price;
+    u16     Unknown04;
+    u8      HPDopingLevel;
+    u8      SPDopingLevel;
+    FclFlag UnlockFlag;         // cleared when the injections reset
+} FclInjection <read=Str( "rank %d, %d yen, HP+%d SP+%d", RequiredRank, Price, HPDopingLevel, SPDopingLevel )>;
+
+// fclCorpRankBuyTable: item becomes buyable at this confidant rank (0x140EE7DC0).
+typedef struct
+{
+    s16     RequiredRank;
+    FclItem Item;
+} FclRankItem <read=Str( "rank > %d: %s", RequiredRank, FclItemName( Item ) )>;
+
+// fclNotSellTable: item ID ranges the shops refuse to buy (0x140EE9C00). Empty in vanilla.
+typedef struct { s16 MinItem; s16 MaxItem; } FclItemRange;
+
+// fclSaleTable (0x140EE99B0): bit0 of ConditionMask = normal days, bit1 = days whose calendar byte is 5;
+// DayConditionMask bit n = sale on calendar day-condition n (fn 0x140B6ECF0, same as the shop table).
+typedef struct
+{
+    u16 ConditionMask <format=hex>;
+    u16 DayConditionMask <format=hex>;
+} FclSale;
+
+// fclBookBonus (0x140EE7060): when Flag is set, fusion-by-compendium price drops by PriceCutPercent.
+// The last row whose flag is set wins.
+typedef struct
+{
+    u16     Unknown00;
+    s16     PriceCutPercent;
+    u32     Unknown04;
+    FclFlag Flag;
+    u32     Unknown0C;
+} FclBookBonus <read=Str( "-%d%% when %s", PriceCutPercent, FclFlagRead( Flag ) )>;
+
+// fclCmbHelpTable (0x140EE97C0): first time the help opens, Flag is set and Message is shown.
+typedef struct { FclFlag Flag; s32 Message; } FclCmbHelp;
+
+// fclHelpMsgTable (0x140EE9AE0): flag set once the matching help message was shown.
+typedef struct { FclFlag Flag; } FclFlagRow <read=FclFlagRead( Flag )>;
+
+// fclWeaponTalk / fclItemTalk (VM-protected swap; layout from data only)
+typedef struct
+{
+    u16 Unknown00;
+    u8  Unknown02[ 6 ];
+    u8  StartMonth;             // 4/1 .. 3/31 in vanilla: looks like a date window
+    u8  StartDay;
+    u8  EndMonth;
+    u8  EndDay;
+    u8  Unknown0C[ 4 ];
+} FclTalk;
+
+// fclConstTable (VM-protected; layout from data only)
+typedef struct { u32 Value00; u32 Value04; u8 Value08[ 4 ]; } FclConst;
+
+// Rank0MesDat: 3 (date, message) pairs per row.
+typedef struct
+{
+    struct { u8 Month; u8 Day; u16 Message; } Entry[ 3 ] <read=Str( "%d/%d msg %d", Month, Day, Message )>;
+} FclRank0Mes;
+
+// fclCostumeSetTable (VM-protected; layout from data): one outfit set and its 8 pieces.
+typedef struct
+{
+    FclItem SetItem;
+    struct { u16 Slot; FclItem Piece; } Piece[ 8 ] <read=Str( "%d: %s", Slot, FclItemName( Piece ) )>;
+} FclCostumeSet;
+
+typedef struct
+{
+    FclItem Item;
+    u16     Unknown02;
+    u16     Unknown04;
+    u8      Unknown06;
+    u8      Unknown07;
+} FclCostumeLineup <read=FclItemName( Item )>;
+
+//------------------------------------------------
+// Fusion (Velvet Room)
+//------------------------------------------------
+
+// fclCombineTable_Normal: 30x30 arcana chart. Row = smaller arcana - 1, column = larger arcana - 1,
+// value = result arcana (0 = no result). Reader 0x140EDE9A0.
+typedef FclArcana FclArcanaCell;
+typedef struct
+{
+    local FclArcana Arcana = fclRow + 1;
+    FclArcanaCell With[ 30 ];
+} FclArcanaRow <read=FclArcanaRowRead>;
+string FclArcanaRowRead( FclArcanaRow &r ) { return EnumToString( r.Arcana ) + " + ..."; }
+
+// fclCombineTable_NormalHouma: treasure-demon chart (reader 0x140EDEE90).
+// Low 5 bits = result arcana; high 3 bits = rank shift: 1 = +1, 2 = +2, 3 = -1, 4 = -2.
+typedef u8 FclHoumaCell <read=FclHoumaRead, format=hex>;
+string FclHoumaRead( FclHoumaCell v )
+{
+    local int s = v >> 5;
+    local FclArcana a = v & 0x1F;
+    local string d = "0";
+    if ( s == 1 ) d = "+1"; else if ( s == 2 ) d = "+2"; else if ( s == 3 ) d = "-1"; else if ( s == 4 ) d = "-2";
+    return EnumToString( a ) + ", rank " + d;
+}
+typedef struct
+{
+    local FclArcana Arcana = fclRow + 1;
+    FclHoumaCell With[ 30 ];
+} FclHoumaRow <read=FclHoumaRowRead>;
+string FclHoumaRowRead( FclHoumaRow &r ) { return EnumToString( r.Arcana ) + " + ..."; }
+
+// fclCombineTable_NormalSP / _HighSpread: special recipes (normal / high-spread fusion).
+// NeedFlag != 0: recipe only while Flag is set (0x140EA8CD0).
+typedef struct
+{
+    PersonaID Result;
+    u16       NeedFlag;
+    FclFlag   Flag;
+    u32       Unknown08;
+    PersonaID Ingredient[ 16 ];
+} FclSpecialRecipe <read=Str( "%s = %s + %s + ...", EnumToString( Result ), EnumToString( Ingredient[0] ), EnumToString( Ingredient[1] ) )>;
+
+// fclCombineLift (0x140EE30C0): fusion lock per persona. Mode bit0 = fusable only while Flag is set;
+// bit1 = extra game check.
+typedef struct
+{
+    FclFlag   Flag;
+    PersonaID Persona;
+    u16       Mode <format=hex>;
+} FclLift <read=Str( "%s mode %d", EnumToString( Persona ), Mode )>;
+
+// fclCombineBirthTable (0x140E65740): compendium summon of Persona costs 0 until Flag is set.
+typedef struct
+{
+    FclFlag   FreeUntilFlag;
+    PersonaID Persona;
+    u16       Pad;
+} FclBirth <read=EnumToString( Persona )>;
+
+// fclCmbGallowsTable (VM-protected swap): sacrifice fusion EXP percent (0x140ED86B0).
+// The Upgraded set is used once flag 0x5000004B is set.
+typedef struct
+{
+    s16 SameArcana;
+    s16 TreasureDemon;
+    s16 TreasureDemonSameArcana;
+    s16 Upgraded_Other;
+    s16 Upgraded_SameArcana;
+    s16 Upgraded_TreasureDemon;
+    s16 Upgraded_TreasureDemonSameArcana;
+} FclGallows;
+
+// fclCmbBurstPoint: bonus by confidant rank (row = rank 0..10). Reader 0x140EE1A80.
+typedef struct { s32 Bonus; local int r = fclRow; } FclRankInt <read=Str( "rank %d: %d", r, Bonus )>;
+
+// fclCmbBurstLvUp / fclCmbIkenieExpRate / fclComuLvMessage: 11 rows per block, row = confidant rank.
+// BurstLvUp/IkenieExpRate: block 0 default, block 1 when check(6) > 0, block 2 when check() > 0
+// (fn 0x140D21760). ComuLvMessage: block 0 by rank, block 1 for the arcana-21 confidant.
+typedef struct { s16 Value; local int r = fclRow; } FclRankShort <read=Str( "block %d rank %d: %d", r / 11, r % 11, Value )>;
+
+typedef struct
+{
+    struct { u16 Type; BattleSkill Skill; } Slot[ 5 ] <read=EnumToString( Skill )>;
+} FclBurstSkill;
+
+// fclCombCellRandSkill: Lockdown random skills, 20 rows per persona-level decade (0x140EE3AF0).
+typedef struct
+{
+    BattleSkill Skill;
+    u16         Weight;
+    local int r = fclRow;
+} FclWeightedSkill <read=Str( "Lv %d-%d: %s (w %d)", ( r / 20 ) * 10, ( r / 20 ) * 10 + 9, EnumToString( Skill ), Weight )>;
+
+// fclCombCellMainSkill is one block, not rows (0x140EE3AF0):
+// 11 values by confidant rank, band count N, N level thresholds, then N groups of skills.
+typedef struct( u32 size )
+{
+    s16 ValueByRank[ 11 ];
+    s16 BandCount;
+    u16 LevelThreshold[ BandCount ];
+    fclPer = ( size / 2 - BandCount - 12 ) / BandCount;
+    struct { BattleSkill Skill[ fclPer ]; } Band[ BandCount ] <optimize=false>;
+} FclCellMainSkill;
+
+// fclCombElectItemTable: row = persona ID; item made by the electric chair. Game reads the low 16 bits.
+typedef struct
+{
+    u16     Pad0;
+    FclItem Item;
+    u16     Pad1;
+    FclItem ItemAlarm;          // used during the fusion alarm
+    u16     Pad2;
+    FclItem Item3;              // Unknown use (6 distinct values)
+    local PersonaID Persona = fclRow;
+} FclElectItem <read=FclElectItemRead>;
+string FclElectItemRead( FclElectItem &e ) { return EnumToString( e.Persona ) + ": " + FclItemName( e.Item ); }
+
+// fclCmbElectAccidentTable: item pool for itemize accidents by persona level range (0x140E92380).
+typedef struct
+{
+    s16 MinLevel;
+    s16 MaxLevel;
+    struct { u16 Pad; FclItem Item; } Pool[ 10 ] <read=FclItemName( Item )>;
+} FclAccident <read=Str( "Lv %d-%d", MinLevel, MaxLevel )>;
+
+// fclCmbSpTimeDayTable (VM-protected; from data)
+typedef struct { u32 Value00; u32 Value04; } FclSpTimeDay;
+
+// fclCmbSpSettingTable (VM-protected): shorts are big-endian, floats are LITTLE-endian in the file.
+// Readers 0x140ED6DE0, 0x140EDD080..0x140EE0EE0.
+typedef struct
+{
+    LittleEndian(); f32 Value00; BigEndian();
+    s16 Value04[ 5 ];
+    u16 Value0E;
+    LittleEndian(); f32 Value10[ 9 ]; BigEndian();
+    s16 Value34[ 2 ];
+    u16 Value38[ 8 ];
+    LittleEndian(); f32 Value48[ 3 ]; BigEndian();
+    u16 Value54[ 10 ];
+} FclSpSetting;
+
+// fclCmbSpSklSetTable_ACC / _ASP (0x140EDCAA0)
+typedef struct
+{
+    u16         Unknown00;
+    u16         Unknown02;
+    BattleSkill Skill[ 8 ];
+} FclSkillSet;
+
+// fclCombineSkillLimit (0x140EE6BB0): last row with MinValue <= count gives InheritCount (max 8).
+typedef struct { s8 MinValue; s8 InheritCount; } FclSkillLimit <read=Str( ">= %d: %d skills", MinValue, InheritCount )>;
+
+// fclCombineSkillAffinity: row = persona inheritance type, value*10 / skill weight = chance (0x140EDE7F0).
+typedef struct
+{
+    u16 Physical; u16 Gun; u16 Fire; u16 Ice; u16 Electric; u16 Wind; u16 Psy; u16 Nuke;
+    u16 Bless; u16 Curse; u16 Almighty; u16 Dizzy; u16 Confuse; u16 Fear; u16 Forget;
+    u16 Hunger; u16 Sleep; u16 Rage; u16 Despair; u16 Brainwash; u16 Healing; u16 Support; u16 Passive;
+} FclSkillAffinity;
+
+// fclPersonaSkillPowerUp (0x140EEB700): From upgrades to To when value >= MinValue.
+typedef struct
+{
+    BattleSkill From;
+    BattleSkill To;
+    s16         MinValue;
+} FclSkillPowerUp <read=Str( "%s -> %s (%d)", EnumToString( From ), EnumToString( To ), MinValue )>;
+
+// fclPersonaSkillAddNrmTable / RareTable: 4 (skill, cumulative chance) pairs.
+typedef struct
+{
+    struct { BattleSkill Skill; s16 CumulativeChance; } Pick[ 4 ] <read=Str( "%s <%d", EnumToString( Skill ), CumulativeChance )>;
+} FclSkillAdd;
+
+// fclPersonaAccMinMax (0x140EE0CE0): row = arcana. Fusion accident picks a persona of that arcana
+// between player level + Min[rank] and player level + Max[rank] (rank = confidant rank 0..10).
+typedef struct
+{
+    s16 MinLevelOffset[ 11 ];
+    s16 MaxLevelOffset[ 11 ];
+    local FclArcana Arcana = fclRow;
+} FclAccMinMax <read=FclAccMinMaxRead>;
+string FclAccMinMaxRead( FclAccMinMax &m ) { return EnumToString( m.Arcana ); }
+
+// WeatherUnconditionalBonus: 5 (bonus type, chance, value) slots; type = row of pWeatherBonus.
+typedef struct
+{
+    struct { u8 Type; u8 Chance; u16 Value; } Slot[ 5 ];
+} FclWeatherBonus;
+
+// pWeatherCondition: 3 text lines
+typedef struct
+{
+    char Line[ 64 ];
+    char Line2[ 64 ];
+    char Line3[ 64 ];
+} FclWeatherText <read=Line>;
+
+//------------------------------------------------
+// Entry dispatch
+//------------------------------------------------
+
+typedef struct( u32 entrySize, string key )
+{
+    local u32 start = FTell();
+    local string rs = "";
+
+    switch ( key )
+    {
+        // ---- text tables ----
+        case "fclweapontypename": case "fclguntypename": case "fclweaponselllist": case "fclweapontopmenu":
+        case "fclweaponhelp": case "fclweaponcategoryname": case "fclitemtopmenu": case "fclitemhelp":
+        case "fclcostumetopmenu": case "fclcostumehelp": case "fclbookhelp": case "fclbookowner":
+        case "fclspreadtext": case "fclsimplehelp": case "fclcmbcomtext": case "fclsuggesttypename":
+        case "fclsearchtext": case "fclviewtypetext": case "fcllogformattext": case "fcllogconjunctiontext":
+        case "pweatherbonus": case "fclinjectionname": case "fclsetitemname": case "fclpublicshopname":
+        case "teamnameentryngword": case "fclcustompartsname": case "fclmmtshopnumheromessage":
+        case "fclmmtshopselmessage": case "fclsklcardattrtable":
+            FclText Data( entrySize ); break;
+        case "pweathercondition":           FclWeatherText Data; break;
+
+        case "fclhelptable_combine_root": case "fclhelptable_combine_sub": case "fclhelptable_combine_g":
+        case "fclhelptable_combine_g_help": case "fclhelptable_combine_help": case "fclhelptable_compend":
+        case "fclhelptable_compend_help": case "fclhelptable_compend_help_l": case "fclhelptable_cell":
+        case "fclhelptable_cell_help":
+            FclHelpPage Data; break;
+
+        // ---- shops ----
+        case "fclpublicshopitemtable":
+        case "fclpublicshopitemprevtable":  FclShopItem Data; break;
+        case "fclpublicshopdatatable":      FclShopData Data; break;
+        case "fclpackagetable":             FclPackage Data; break;
+        case "fclpsturiboritable":
+        case "fclpscointable":
+        case "fclpsvintagetable":           FclPrize Data; break;
+        case "fclmementosshoptable":        FclMementosShop Data; break;
+        case "fclmementosshopflagtable":    FclFlagRow Data; break;
+        case "fclpublicshopjuicetable":
+        case "fclitemlineuptable":          // Takemi lineups by rank; 0 ends a lineup
+        case "fclitemlineupacctable":
+        case "fclpstosklcardtable":         // row = persona ID
+            FclItem Data; break;
+
+        // ---- misc ----
+        case "fclinjectiontable":           FclInjection Data; break;
+        case "fclcorprankbuytable":         FclRankItem Data; break;
+        case "fclnotselltable":             FclItemRange Data; break;
+        case "fclsaletable":                FclSale Data; break;
+        case "fclbookbonus":                FclBookBonus Data; break;
+        case "fclcmbhelptable":             FclCmbHelp Data; break;
+        case "fclhelpmsgtable":             FclFlagRow Data; break;
+        case "fclweapontalk":
+        case "fclitemtalk":                 FclTalk Data; break;
+        case "fclconsttable":               FclConst Data; break;
+        case "rank0mesdat":                 FclRank0Mes Data; break;
+        case "fclcmmrankmsgno":             u32 Message; break;
+        case "cmbcmmchecktbl":              u8 Value[ 11 ]; break;
+        case "fclcostumesettable":          FclCostumeSet Data; break;
+        case "fclcostumelineuptable":       FclCostumeLineup Data; break;
+        case "fclcustomtypetable":          u16 Value[ 2 ]; break;
+        case "fclloginittable":             u8 Value[ 9 ]; break;
+        case "fclmovietable":               u8 Value[ 5 ]; break;
+        case "allattrtable": case "buturiattrtable": case "magicattrtable":
+        case "recoveryattrtable": case "autoattrtable":
+            u8 Element; break;               // element IDs used by skill cards (0xFF = none)
+
+        // ---- fusion ----
+        case "fclcombinetable_normal":      FclArcanaRow Data; break;
+        case "fclcombinetable_normalhouma": FclHoumaRow Data; break;
+        case "fclcombinetable_normalsp":
+        case "fclcombinetable_highspread":  FclSpecialRecipe Data; break;
+        case "fclcombinelift":              FclLift Data; break;
+        case "fclcombinebirthtable":        FclBirth Data; break;
+        case "fclcmbgallowstable":          FclGallows Data; break;
+        case "fclcmbburstpoint":            FclRankInt Data; break;
+        case "fclcmbburstlvup":
+        case "fclcmbikenieexprate":
+        case "fclcomulvmessage":            FclRankShort Data; break;
+        case "fclcmbburstskill":            FclBurstSkill Data; break;
+        case "fclcmbpsinfo":                u8 Value[ 2 ]; break;
+        case "fclcombpublicrareskill":      BattleSkill Skill; break;
+        case "fclcombpublicfailps":         PersonaID Persona; break;
+        case "fclcombcellrandskill":        FclWeightedSkill Data; break;
+        case "fclcombelectitemtable":       FclElectItem Data; break;
+        case "fclcmbelectaccidenttable":    FclAccident Data; break;
+        case "fclcmbsptimedaytable":        FclSpTimeDay Data; break;
+        case "fclcmbspsettingtable":        FclSpSetting Data; break;
+        case "fclcmbspsklsettable_acc":
+        case "fclcmbspsklsettable_asp":     FclSkillSet Data; break;
+        case "fclcombineskilllimit":        FclSkillLimit Data; break;
+        case "fclcombineskillaffinity":     FclSkillAffinity Data; break;
+        case "fclpersonaskillpowerup":      FclSkillPowerUp Data; break;
+        case "fclpersonaskilladdpertable":  s16 ChancePercent; break;
+        case "fclpersonaskilladdnrmtable":
+        case "fclpersonaskilladdraretable": FclSkillAdd Data; break;
+        case "fclpersonaaccminmax":         FclAccMinMax Data; break;
+
+        // ---- weather ----
+        case "weathercommubonus":           s16 Value; break;
+        case "flameskilltbl": case "windskilltbl": case "freezeskilltbl": case "electricskilltbl":
+        case "recoveryskilltbl": case "supportskilltbl": case "fclrecoveryskillrank":
+            BattleSkill Skill; break;
+        case "weatherbonustbl":             u8 Value[ entrySize ]; break;   // VM-protected, not traced
+        case "weatherunconditionalbonus":   FclWeatherBonus Data; break;
+
+        default:
+            u8 Raw[ entrySize ]; break;
+    }
+
+    local u32 used = FTell() - start;
+    if ( used < entrySize )
+    {
+        fclBad++; Printf( "FCL size mismatch: %s reads %u of %u\n", key, used, entrySize );
+        u8 Unparsed[ entrySize - used ];
+    }
+    else if ( used > entrySize )
+    {
+        fclBad++;
+        Printf( "FCL size mismatch: %s reads %u of %u\n", key, used, entrySize );
+        FSeek( start + entrySize );
+    }
+    fclRow++;
+} FclEntry <optimize=false>;
+
+//------------------------------------------------
+// FTD container (same layout as Persona_5R_FTD.bt)
+//------------------------------------------------
+
+typedef struct( string key )
+{
+    u32 Field00;
+    u32 DataSize;
+    u32 EntryCount;
+    FtdListType EntryType;
+    u16 Field0E;
+    fclRow = 0;
+    fclShop = 0;
+    if ( EntryCount > 0 && EntryType == FtdListType_DataEntries )
+    {
+        local u32 entrySize = DataSize / EntryCount;
+        if ( key == "fclcombcellmainskill" )
+            FclCellMainSkill Data( DataSize );
+        else
+            FclEntry Entry( entrySize, key )[ EntryCount ];
+    }
+} FclList;
+
+typedef struct( string name )
+{
+    SetRandomBackColor();
+    local u32 base = FTell();
+    local string key = FtdLower( name );
+    BigEndian();
+    if ( ReadUInt( base + 4 ) == 0x30445446 ) LittleEndian();   // "0DTF": little-endian file
+
+    u32 Field00;
+    char Magic[ 4 ];
+    u32 FileSize;
+    u16 DataType;
+    u16 DataCount;
+    u32 DataOffsets[ DataCount ];
+    local int i;
+    for ( i = 0; i < DataCount; i++ )
+    {
+        FSeek( base + DataOffsets[ i ] );
+        if ( DataType == 0 ) FclList List( key );
+        else u8 StringData[ FileSize - DataOffsets[ i ] ];
+    }
+    FSeek( base + FileSize );
+    BigEndian();
+    fclTables++;
+} FclTable;
+
+// FCLTABLE.BIN: u32 count, then { char name[32]; u32 size; data[size] }.
+typedef struct
+{
+    char Name[ 32 ];
+    u32  Size;
+    local u32 dataStart = FTell();
+    local string nm = Name;
+    if ( Size >= 16 && ReadUInt( dataStart + 4 ) == 0x46544430 )
+        FclTable Table( FileNameGetBase( nm, false ) );
+    else
+        u8 Data[ Size ];
+    FSeek( dataStart + Size );
+} FclFile <read=Name, optimize=false>;
+
+
+//------------------------------------------------
+// Main
+//------------------------------------------------
+
+// Per-table templates p5r_FCL_*.bt define FCL_TABLE_NAME and include this file.
+BigEndian();
+#ifdef FCL_TABLE_NAME
+FclTable Table( FCL_TABLE_NAME );
+#else
+if ( ReadUInt( 4 ) == 0x46544430 || ReadUInt( 4 ) == 0x30445446 )
+{
+    FclTable Table( FileNameGetBase( GetFileName(), false ) );
+}
+else
+{
+    u32 FileCount;
+    FclFile File[ FileCount ];
+}
+#endif
+Printf( "FCL: %d tables parsed, %d entry size mismatches\n", fclTables, fclBad );

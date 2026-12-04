@@ -1,0 +1,10 @@
+//------------------------------------------------
+//      File: p5r_FTD_cmpCalName.bt
+//   Purpose: Persona 5 Royal cmpCalName.ctd (loose file, e.g. for FEmulator).
+//            Game path: EN.CPK\INIT\CMPTABLE.BIN > cmpCalName.ctd
+//            Field names and notes: Persona_5R_FTD.bt / Persona_5R_FTD_auto.bt
+//  Category: Game
+// File Mask: cmpCalName.ctd
+//------------------------------------------------
+#define FTD_TABLE_NAME "cmpCalName"
+#include "Persona_5R_FTD.bt"

@@ -1,0 +1,10 @@
+//------------------------------------------------
+//--- 010 Editor v17 Binary Template
+//      File: p5r_FCL_fclBookOwner.bt
+//   Purpose: Persona 5 Royal fclBookOwner.ftd (loose file from init/FCLTABLE.BIN, e.g. for FEmulator).
+//            Field names and notes: p5r_fclTable.bt
+//  Category: Game
+// File Mask: fclBookOwner.ftd
+//------------------------------------------------
+#define FCL_TABLE_NAME "fclBookOwner"
+#include "p5r_fclTable.bt"

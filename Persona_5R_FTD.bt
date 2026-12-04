@@ -9,6 +9,8 @@
 #include "common/include.h"
 #include "Persona_5R_ENUMS_FTD.bt"
 #include "Persona_5_ENUMS_ITEM.bt"
+// Exe-proven field widths for tables with no named case below (generated, see that file's header)
+#include "Persona_5R_FTD_auto.bt"
 
 // Define structures
 
@@ -32,15 +34,35 @@ string fldObj_Read( fldObj &o )
   return s;
 }
 
+// P5R: 12 bytes (P5R.exe swaps 3 x u32). Middle pair = result during the Velvet Room alarm.
 typedef struct
 {
     ushort Unknown;
     ItemizationType Type : 4 <name = "Result Item Type">;
     ushort Item : 12 <name = "Result Item ID">;
     ushort Unknown;
+    ItemizationType Type : 4 <name = "Result Item Type (Alarm Velvet Room)">;
+    ushort Item : 12 <name = "Result Item ID (Alarm Velvet Room)">;
+    ushort Unknown;
     ItemizationType Type : 4 <name = "Required Item Type">;
     ushort Item : 12 <name = "Required Item">;
 } Table_fclCombElectItem <name = "Persona Itemization">;
+
+// One cmmFunctionTable entry holds 10 of these (P5R.exe swaps 10 x {u16[3], u8[2], u32})
+typedef struct
+{
+    ConfidantFunction_Type FunctionType <name = "Function Type">;
+    short Rank <name = "Unlocks at Rank:">;
+    ConfidantFunction Function <name = "Confidant Function">;
+    u8 Unknown[2] <name = "Unknown">;
+    u32 EnablingBitflag;
+} cmmFunctionSlot <read=cmmFunctionSlotRead>;
+
+string cmmFunctionSlotRead( cmmFunctionSlot &o )
+{
+    // Raw flag: FlagConvert is not defined in any file this template includes
+    return Str( "Function Type: %s || Function ID: %02d || Rank %02d || Enabling Bitflag: 0x%08X", EnumToString( o.FunctionType ), o.Function, o.Rank, o.EnablingBitflag );
+}
 
 typedef struct
 {
@@ -84,7 +106,7 @@ typedef struct( string fileName )
     u32 FileSize <name = "File Size">;
     u16 DataType <name = "Data Type">;
     u16 DataCount <name = "Data Count">;
-    u32 DataOffsets[ DataCount ] <name = "Data Offsets">;
+    if ( DataCount ) u32 DataOffsets[ DataCount ] <name = "Data Offsets">; // TTRTABLE has empty tables
 
     local u32 x;
     local u32 y;
@@ -112,8 +134,9 @@ typedef struct( string fileName )
         if ( EntryType == FtdListType_DataEntries )
         {
             local u32 entrySize = DataSize / EntryCount;
+            local string autoKey = FtdLower( fileName );
             //Assert( ( entrySize * EntryCount ) == DataSize );
-            struct FtdListEntry Entry( entrySize, fileName )[ EntryCount ] <name = "Entry">;
+            struct FtdListEntry Entry( entrySize, fileName, autoKey )[ EntryCount ] <name = "Entry">;
         }
         else if ( EntryType == FtdListType_EmbeddedFtd )
         {
@@ -227,10 +250,11 @@ string mapTableRead( fldMapEntry &o )
 	return s;
 }
 
-typedef struct( u32 entrySize, string fileName )
+typedef struct( u32 entrySize, string fileName, string autoKey )
 {
     SetRandomBackColor();
 	local string readString;
+    local u32 entryStart = FTell();
     switch ( fileName )
     {
         case "datEncountPack":
@@ -318,12 +342,8 @@ typedef struct( u32 entrySize, string fileName )
 			break;
 		
 		case "cmmFunctionTable":
-			ConfidantFunction_Type FunctionType <name = "Function Type">;
-			short Rank <name = "Unlocks at Rank:">;
-			ConfidantFunction Function <name = "Confidant Function">;
-			short Unknown <name = "Unknown">;
-			u32 EnablingBitflag;
-			readString=Str("Function Type: %s || Function ID: %02d || Rank %02d || Enabling Bitflag: %05d", EnumToString(FunctionType), Function, Rank, FlagConvert(EnablingBitflag));
+			cmmFunctionSlot Functions[10] <optimize=false>;
+			readString = cmmFunctionSlotRead( Functions[0] );
 			break;
 			
 		case "cmmFunctionInfoTable":
@@ -368,12 +388,7 @@ typedef struct( u32 entrySize, string fileName )
             break;
 
         case "fclCombElectItemTable":
-			ushort Unknown;
-			ItemizationType Type : 4 <name = "Result Item Type">;
-			ushort Item : 12 <name = "Result Item ID">;
-			ushort Unknown;
-			ItemizationType Type : 4 <name = "Required Item Type">;
-			ushort Item : 12 <name = "Required Item">;
+			Table_fclCombElectItem Data;
             break;
 			
 		case "FLDDOORANIM":
@@ -537,9 +552,16 @@ typedef struct( u32 entrySize, string fileName )
 				break;
 				
         default:
-            u8 Data[ entrySize ];
+            FtdAutoEntry Data( entrySize, autoKey );
             break;
     }
+
+    // Keep entries aligned when a named case reads less than the real entry size
+    local u32 entryRead = FTell() - entryStart;
+    if ( entryRead < entrySize )
+        u8 Unparsed[ entrySize - entryRead ];
+    else if ( entryRead > entrySize )
+        Warning( "%s: case reads %u bytes, entry is %u", fileName, entryRead, entrySize );
 
 } FtdListEntry <read=readString, optimize=false>;
 
@@ -551,7 +573,7 @@ typedef struct
     u8 Field01 <name = "Field 01">;
     u8 Field02 <name = "Field 02">; Assert( Field02 == 0 );
     u8 Field03 <name = "Field 03">; Assert( Field03 == 0 );
-    u8 Data[ Align( Length, 16 ) ] <name = "Data">;
+    u8 Data[ Length ] <name = "Data">; // was Align( Length, 16 ), 4 bytes too many: the 4-byte header + text is what is 16-aligned, so the last string ran off EOF
 } FtdString <read=FtdStringToString, write=FtdStringFromString>;
 
 string FtdStringToString( struct FtdString& str )
@@ -640,6 +662,10 @@ string FileToString( struct TFile& file )
 }
 
 // Read file
+// Per-table templates p5r_FTD_*.bt define FTD_TABLE_NAME and include this file, so a renamed file still parses.
+#ifdef FTD_TABLE_NAME
+FtdTable Table( FTD_TABLE_NAME ) <name = "Table">;
+#else
 local string filePath = GetFileName();
 local string fileName = FileNameGetBase( filePath, false );
 local string fileExt = FileNameGetExtension( filePath );
@@ -655,3 +681,4 @@ else
     // ftd file
     FtdTable Table( fileName ) <name = "Table">;
 }
+#endif

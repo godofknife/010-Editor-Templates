@@ -1,0 +1,10 @@
+//------------------------------------------------
+//      File: p5r_FTD_SupportSkillTbl.bt
+//   Purpose: Persona 5 Royal SupportSkillTbl.ftd (loose file, e.g. for FEmulator).
+//            Game path: EN.CPK\INIT\FCLTABLE.BIN > SupportSkillTbl.ftd
+//            Field names and notes: Persona_5R_FTD.bt / Persona_5R_FTD_auto.bt
+//  Category: Game
+// File Mask: SupportSkillTbl.ftd
+//------------------------------------------------
+#define FTD_TABLE_NAME "SupportSkillTbl"
+#include "Persona_5R_FTD.bt"

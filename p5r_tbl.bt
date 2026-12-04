@@ -76,23 +76,23 @@ typedef struct
     u8 bit20 : 1;
     u8 bit19 : 1;
     u8 bit18 : 1;
-    u8 SavageEnemies : 1 <name="Savage Enemies">;
+    u8 SavageEnemies : 1 <name="Strong Enemy (0x20000)", comment = "EXE: FlowScript AI_CHK_ID_STRONG_FLAG (0x21C2, handler 0x1407A61E0) returns this bit. Also tested in FUN_140955590, FUN_140AEA5E0, FUN_140B3BA70, FUN_140AE7BA0. Was named 'Savage Enemies'.">;
     u8 bit16 : 1;
-    u8 nonbegging : 1 <name = "No Begging Shadows", comment = "Enemies will never beg regardless of their personality (Meaning, it is as if it's always irritable)">;
-    u8 hidingstatus : 1 <name = "Hiding the status", comment = "Enemies status can be hidden similar to boss">;
+    u8 nonbegging : 1 <name = "No Begging Shadows (0x8000)", comment = "Enemies will never beg regardless of their personality. EXE: FUN_1406F9790 skips the level-gap begging check for units with this bit.">;
+    u8 hidingstatus : 1 <name = "Hiding the status (0x4000)", comment = "Enemies status can be hidden similar to boss. EXE: getter FUN_140D7D8D0, used by the analysis screen FUN_140AB6400.">;
     u8 bit13 : 1;
-    u8 bit12 : 1;
-    u8 IsTreasureDemon : 1 <name = "Is it Treasure Demon?", comment = "For some reason, turning this on will make the shadow has drop coin effect and shadow visual appearance. It will also no longer return to battle after obtaining Persona.">;
-    u8 nonnegotiable : 1 <name = "Not negotiable", comment = "Enemies will never be able to negotiate">;
-    u8 CriticalNotPossible : 1 <name="Prevent Critical">;
+    u8 bit12 : 1 <name = "bit12 (0x1000)", comment = "EXE: FUN_1406F6B60 lowers a battle counter threshold from 12 to 8 when set. Meaning not confirmed.">;
+    u8 IsTreasureDemon : 1 <name = "Is it Treasure Demon? (0x800)", comment = "EXE: getter FUN_140D5BBC0, about 20 battle/field functions. Set on IDs 106-112 in vanilla data. Turning this on gives the coin drop effect and treasure visuals; the shadow no longer returns after its Persona is obtained.">;
+    u8 nonnegotiable : 1 <name = "Not negotiable (0x400)", comment = "Enemies will never be able to negotiate">;
+    u8 CriticalNotPossible : 1 <name="Prevent Critical (0x200)">;
     u8 bit8 : 1;
-    u8 DownInefective : 1 <name="Prevent Down for some cases">;
-    u8 bit6 : 1;
-    u8 bit5 : 1;
-    u8 bit4 : 1;
-    u8 DownInefective2 : 1 <name="Prevent Knockdown", comment = "Allow benefit of weak,crit,hit but not the one more or knockdown">;
-    u8 hidingstatus2 : 1 <name = "Hiding the status", comment = "Enemies status can be hidden similar to boss. This is used on Boss">;
-    u8 infiniteSP : 1 <name = "Infinite SP", comment = "Enemies will be able to use any skill regardless of SP pool">;
+    u8 DownInefective : 1 <name="Prevent Down for some cases (0x80)", comment = "EXE: FUN_140D50A90 and FUN_140D4EE50 test this with the knock-down ailment (skill ailment mask bit 20).">;
+    u8 bit6 : 1 <name = "Robot (0x40)", comment = "EXE: FUN_140705380 (battle scene/camera), when the unit is not a treasure demon, zeroes two scene values (+0x79DC, +0x79EC). Set only on Okumura robots (Corporobo, Execurobo, Robot Sugimura).">;
+    u8 bit5 : 1 <name = "Ailment Rate x1.5 (0x20)", comment = "EXE: FUN_140D4F7E0 (ailment hit chance): when this enemy is the attacker, the ailment chance is multiplied by 1.5 (float at 0x14199E970). Data: Final Assessor, Chivalrous Fiend.">;
+    u8 bit4 : 1 <name = "Cannot Talk (0x10)", comment = "EXE: FlowScript AI_CHK_ID_TALK_FLAG (0x214B, handler 0x1407A63D0) returns NOT this bit. FUN_1406FBE30 counts only units without it. Not set in vanilla.">;
+    u8 DownInefective2 : 1 <name="Prevent Knockdown (0x8)", comment = "Allow benefit of weak,crit,hit but not the one more or knockdown">;
+    u8 hidingstatus2 : 1 <name = "Boss (0x4)", comment = "Enemies status can be hidden similar to boss. EXE: getter FUN_140D7E9A0; also the damage formula FUN_140D597B0, AI gun-kill checks, BTL_CUTSCENE_PLAY (FUN_140B30DF0) and field model load (FUN_14153FEB0). Set on 89 boss units.">;
+    u8 infiniteSP : 1 <name = "Infinite SP (0x2)", comment = "Enemies will be able to use any skill regardless of SP pool. EXE: skill cost functions FUN_140D4E340 and FUN_140D52120 test this bit.">;
     u8 bit0 : 1;
 } b32_unit;
 
@@ -107,13 +107,13 @@ typedef struct
     u8 CustomBossBattle : 1 <name = "Enable Custom Boss Battle", comment = "This is only with CBT mod. This makes the encounter set becomes custom boss encounter">;
     u8 bit24 : 1;
     u8 bit23 : 1;
-    u8 bit22 : 1;
+    u8 bit22 : 1 <name = "bit22 (0x400000)", comment = "EXE: field symbol-encounter code (FUN_140088390 family, FUN_140098920) skips its action when set, together with game flag 0x3000010C.">;
     u8 bit21 : 1;
     u8 bit20 : 1;
     u8 NonNegotiable : 1 <name = "No Negotiation", comment = "If this turns on, every enemy in that battle can't be negotiated">;
-    u8 bit18 : 1;
-    u8 bit17 : 1;
-    u8 bit16 : 1;
+    u8 bit18 : 1 <name = "bit18 (0x40000)", comment = "EXE: part of mask 0x50020 / 0x50120 (with the battle-script bits) in FUN_1406F49B0, FUN_1406F56C0, FUN_1406F8DC0: when any is set, those battle-flow events are skipped.">;
+    u8 bit17 : 1 <name = "bit17 (0x20000)", comment = "EXE: mask 0x20020 (with bit5) in FUN_140B36840.">;
+    u8 bit16 : 1 <name = "bit16 (0x10000)", comment = "EXE: same masks as bit18 (0x50020 / 0x50120).">;
     u8 PreventKnockdown : 1 <name = "Prevent Knockdown", comment = "Enemy can never get knockdown 100% by Critical but not WEAK">;
     u8 PositionHack : 1 <name = "Position Hack", comment = "Triggers Position Hack when you enter the battle">;
     u8 NoHoldUp : 1 <name = "No Hold Up", comment = "Hold up after downing all enemies will not trigger">;
@@ -135,7 +135,7 @@ typedef struct
 typedef struct
 {
     bool Unknown : 1 <name = "Unknown">;
-    bool Unknown : 1 <name = "Unknown">;
+    bool LearnTrait : 1 <name = "Trait Learning">;
     bool Gift : 1 <name = "Gift">;
     bool CraftingMaterial : 1 <name = "Crafting Material">;
     bool DungeonItem : 1 <name = "Dungeon Item">;
@@ -225,7 +225,9 @@ typedef struct
     PersonaStats Stats <name = "Base Stats">;
     u8 : 1;
     PersonaInherit Inherit <name = "Skill Inheritance">;
-    u16 Unknown <name = "Unknown">;
+    // EXE parser FUN_140D79B80 byte-swaps only +0x0 and +0xA in this 14-byte row, so +0xC and +0xD are two bytes, not a u16.
+    u8 Unknown_0C <name = "Unknown +0xC", comment = "0 in all rows. No code reads found.">;
+    u8 Unknown_0D <name = "Unknown +0xD", comment = "1 in every row except entry 0. No code reads found.">;
 } TPersonaStats <name = "Stats">;
 
 local u32 personaSkillsAndStatGrowth = 0;
@@ -359,23 +361,35 @@ typedef struct
     u8 Female : 1;
 } b16_negotiation_type<edit=flags>;
 
+// Indexed by party member ID. Read by FlowScript BTL_GER_TALK_ABI_MEMBER_ID (handler 0x140B29010),
+// which picks a party member to take over a failing negotiation (confidant ability).
 typedef struct
 {
-    b16_negotiation_type negotiationType<name = "Shadow Personality Type">;
-    u8 formation;
-    u8 successChance;
-    u8 cmmAbilityID;
+    b16_negotiation_type negotiationType<name = "Member Talk Type Mask", comment = "EXE: member is skipped when (this & enemy's Visual Index 'Talk Assist Block Mask') != 0.">;
+    u8 formation <name = "Blocked Personalities / Mode", comment = "EXE: bits 0-5: member is skipped when bit (enemy TALK_PERSON) is set. Bit 6 (0x40): only when exactly 1 enemy is left. Bit 7 (0x80): only when more than 1 enemy is left.">;
+    u8 successChance <name = "Chance %", comment = "EXE: succeeds when rand mod 100 is below this.">;
+    u8 cmmAbilityID <name = "Confidant Ability ID", comment = "EXE: FUN_140D21760(this) must be above 0 (ability unlocked).">;
     u8 pad;
-}NegotiationRetry <name = "Negotiation Related">;
+}NegotiationRetry <name = "Negotiation Assist">;
+
+// EXE parser FUN_140D79690: segment 3 = 8-byte rows of 4 u16 (static 0x14234CC90),
+// segment 4 = 16-byte rows {u32, u32, u32, u16, 2 bytes} (static 0x14234CD80).
+// The old template read segment 3 as 20-byte rows of 5 u32 and left segment 4 raw.
+// No reads outside the loader were found for segments 2, 3 and 4 (may be unused, or read by obfuscated code).
+typedef struct
+{
+    u16 Unknown[4];
+} TPlayer_PlayerSegment4 <name = "Player Segment 3 (4 x u16)">;
 
 typedef struct
 {
-    u32 UnknownR;
-    u32 UnknownR;
-    u32 UnknownR;
-    u32 UnknownR;
-    u32 UnknownR;
-} TPlayer_PlayerSegment4 <name = "Unknown Player Segment 4">;
+    u32 Unknown00;
+    u32 Unknown04;
+    u32 Unknown08;
+    u16 Unknown0C;
+    u8  Unknown0E;
+    u8  Unknown0F;
+} TPlayer_PlayerSegment5 <name = "Player Segment 4 (16-byte rows)">;
 
 typedef struct
 {
@@ -383,28 +397,48 @@ typedef struct
 } TPlayer_PlayerSegment6 <name = "Shadow Negotiation Data">;
 
 // Exist
+// EXE parser FUN_14C2D4220 (heap ptr 0x1428DF378). EXIST.TBL is ONE segment with its own header;
+// offsets are relative to the start of the segment data. Lookups use bsearch (FUN_14056B09C) by ID,
+// so every list must stay sorted by ID.
 
 typedef struct
 {
-    u16 Unknown;
-    u16 Unknown;
-    u16 Unknown;
-    u16 Unknown;
-    u16 Unknown;
-    u16 Unknown;
-    u16 Unknown;
-    u16 Unknown;
-} TExist_Segment1;
+    u16 UnitID;
+    u8  MotionCount <name = "Motion Count">;
+    u8  Flags <format=hex, comment = "Not tested by the known lookups. The old b8_exist guess (motionse_dat, swordtrack, motionse_acb) may belong here.">;
+    u16 FirstMotion <name = "First Motion Index", comment = "Index into the Motions list. Rows are contiguous.">;
+} TExist_Unit <name = "Unit", read=Str("Unit %d (%d motions)", this.UnitID, this.MotionCount)>;
 
 typedef struct
 {
-    u16 Unknown;
-    u16 Unknown;
-    u16 Unknown;
-    u16 Unknown;
-    u16 Unknown;
-    u16 Unknown;
-} TExist_Segment2;
+    u8 MotionID;
+    u8 Flags <format=hex, comment = "EXE: FUN_140D5BE90(unit, motion, mask) returns (Flags & mask) != 0 for the first matching MotionID.">;
+} TExist_Motion <name = "Motion">;
+
+typedef struct
+{
+    u16 ID;
+    u8  Flags <format=hex, comment = "EXE: getters test bit 0 (FUN_140D5BC30) and bit 1 (FUN_140D5BBE0, FUN_140D5BCD0) or a mask (FUN_140D5BDF0, FUN_140D5BE40).">;
+    u8  Pad;
+} TExist_IdFlags <name = "ID Flags">;
+
+typedef struct( u32 size )
+{
+    local int64 base = FTell();
+    u16 UnitCount;
+    u16 MotionCount;
+    u16 UnitOffset;
+    u16 MotionOffset;
+    u16 ListBCount;
+    u16 ListBOffset;
+    u16 ListCCount;
+    u16 ListCOffset;
+    FSeek( base + UnitOffset );   TExist_Unit Units[ UnitCount ];
+    FSeek( base + MotionOffset ); TExist_Motion Motions[ MotionCount ];
+    FSeek( base + ListBOffset );  TExist_IdFlags ListB[ ListBCount ] <comment = "Searched by FUN_140D5BCD0 / FUN_140D5BE40">;
+    FSeek( base + ListCOffset );  TExist_IdFlags ListC[ ListCCount ] <comment = "Searched by FUN_140D5BBE0 / FUN_140D5BC30 / FUN_140D5BDF0">;
+    FSeek( base + size );
+} TExist_Table <name = "Exist Table">;
 
 // Elsai
 
@@ -428,7 +462,9 @@ typedef struct
 
 typedef struct
 {
-    u16 Flags;
+    // EXE parser FUN_14C322230 (static 0x1428DF390) swaps +0x2 (u16) and the ten u32, never +0x0/+0x1. No reads found; 0 in all rows.
+    u8 Unused00 <name="Unused +0x0">;
+    u8 Unused01 <name="Unused +0x1">;
     u16 ScripID<name="AI BF Script ID">;
     u32 AiXLCheckIDs[10]<name="AI XL IDs">;
 } TElsaiSegment1Entry<name="ElsAI Data", read=Str("BF ID - %03d", this.ScripID)>;
@@ -439,10 +475,29 @@ typedef struct
 } TElsaiSegment2Entry<name="AI XL">;
 
 // AICalc tables
-// Segment1 probably has bigger chunks than u32
+// EXE parser FUN_140D79ED0. Segment 1 = 783 rows of 0xA4 (one per enemy unit), static 0x14231EAF0.
+// Field widths below come from the parser's byte-swap pattern. Only Block[0].Bytes is read outside the loader (FUN_1407C0A10, AI).
 typedef struct
 {
-    u32 Unknown[41];
+    u32 Value[3];
+    u8  Bytes[8];
+} TAICalc_Block <name = "Block (0x14)">;
+
+typedef struct
+{
+    u8  A;
+    u8  B;
+    u16 C;
+    u32 D;
+} TAICalc_Pair <name = "Entry (8)">;
+
+typedef struct
+{
+    u8  Unknown00;
+    u8  Unknown01;
+    u16 Unknown02;
+    TAICalc_Block Block[2];
+    TAICalc_Pair Entry[15] <comment = "3 groups of 5">;
 } TAICalc_Segment1;
 
 typedef struct
@@ -623,22 +678,18 @@ typedef struct
 {
     u16 PersonaIndex <name = "Persona Index", comment = "Persona ID when captured">;
     u16 ModelIndex <name = "Model Index", comment = "Model ID">;
-    u16 UnknownR;
+    u16 UnknownR <name = "Talk Assist Block Mask", format=hex, comment = "EXE: BTL_GER_TALK_ABI_MEMBER_ID (0x140B29010) skips a party member when (PLAYER.TBL Negotiation Assist 'Member Talk Type Mask' & this) != 0.">;
 } TUnitVisualIndex <name = "Visual Index">;
 
+// EXE: 90 rows (count hard-coded: 0x1428DF384 = 0x5A), static 0x14234A480.
+// FUN_140D5BA10(unit) returns the row that contains the unit (0 ends a row).
+// FUN_140D4E1C0 sets a revealed-affinity bit (11 bits per unit at 0x14285B540) on the unit AND on every unit in its row;
+// FUN_140D4E130 / FUN_140D64D30 (Persona registered) do the same for the whole "analysed" state.
+// So units in one row share their Analysis data (e.g. all 'Dirty Two-horned Beast' variants 127, 515, 516, 517, 550).
 typedef struct
 {
-    BattleUnit Unknown;
-    BattleUnit Unknown;
-    BattleUnit Unknown;
-    BattleUnit Unknown;
-    BattleUnit Unknown;
-    BattleUnit Unknown;
-    BattleUnit Unknown;
-    BattleUnit Unknown;
-    BattleUnit Unknown;
-    BattleUnit Unknown;
-} TUnitUnknown <name = "Unknown">;
+    BattleUnit Members[10] <name = "Units", comment = "0 = end of row">;
+} TUnitUnknown <name = "Analysis Share Group">;
 
 
 // Skill
@@ -646,9 +697,9 @@ typedef struct
 {
     ElementalType Element <name = "Elemental Type">;
     Skill_PassiveOrActive PassiveOrActive <name = "Passive or Active?", comment = "Must be set correctly for the element icon to appear properly, even though it's otherwise redundant">;
-    u8 InheritableSkill <name = "Inheritable", comment = "Put 1 until 8 for Inheritable skill. 0 if you don't want to">;
-    u8 Unknown <name = "Unknown", comment = "Unused in code">;
-    u32 Unknown <name = "Unknown", comment = "Unused in code">;
+    u8 InheritableSkill <name = "Skill Rank (Inheritable)", comment = "Put 1 until 8 for Inheritable skill. 0 if you don't want to. EXE: used as a rank: FUN_140EE4FF0 takes the max over a Persona's 8 skills; FUN_140ED2DE0 / FUN_140EE1220 pick a random skill with the SAME rank. Vanilla: Agilao 3, Agidyne 5, Megidolaon 8.">;
+    u8 Unknown <name = "Unknown", comment = "1 on 37 passives. No code reads found.">;
+    u32 Unknown <name = "Unused", comment = "Byte-swapped by the parser, 0 in all rows, no reads.">;
 } TSkill_Elements <name = "Skill Elements">;
 
 typedef struct()
@@ -664,18 +715,18 @@ typedef struct()
             bool Unknown : 1;
             bool Unknown : 1;
             bool Unknown : 1;
-            bool UsableOnlyInAmbsuh : 1 <name = "Usable only in ambush">;
-            bool UnknownItemAndInstantKillEffectsRelated : 1;
-            bool UnknownForNormalAction : 1;
-            bool UnknownForExplosionSkill : 1;
-            bool UnknownShowtimeRelated : 1;
+            bool UsableOnlyInAmbsuh : 1 <name = "Usable only in ambush (bit20)", comment = "EXE: FUN_140D52FC0 skips the 0..60 clamp of its computed value when set. Name not confirmed by code.">;
+            bool UnknownItemAndInstantKillEffectsRelated : 1 <name = "Ailment Is Main Effect (bit19)", comment = "EXE: FlowScript AI_ACT_BADSKILL picks skills with this bit; FUN_140D6F2B0 rolls ailments only when set. Hama, Mudo, Dazzler...">;
+            bool UnknownForNormalAction : 1 <name = "Normal Attack Type (bit18)", comment = "EXE: FUN_140D4EE50 weapon-ailment path (with bit1). Attack, guns.">;
+            bool UnknownForExplosionSkill : 1 <name = "Ally-Assist Type (bit17)", comment = "EXE: battle flow FUN_1406D5200, FUN_1406ED3E0, FUN_14080A0D0, FUN_14080B610. Sacrificial Offerings, Avenge Me!">;
+            bool UnknownShowtimeRelated : 1 <name = "Unison / Showtime (bit16)", comment = "EXE: 6 battle-flow reads (FUN_1406B5300, FUN_1406B7060, FUN_1406D5200, FUN_1406ED3E0, FUN_1407167A0, FUN_1407519B0).">;
 
             bool Unknown : 1;
             bool Unknown : 1;
             bool UnknownStealInfoRelated : 1;
             bool Unknown : 1;
             bool Unknown : 1;
-            bool ReduceOwnHPToOne : 1 <name = "Reduce caster's HP to 1", comment = "Might depend on other flags and other things">;
+            bool ReduceOwnHPToOne : 1 <name = "Reduce caster's HP to 1 (bit10)", comment = "EXE: FUN_140D6F8C0 sets the caster state when bit0 is clear and this is set. Sacrificial Spirit, Recarmdra, Termination Protocol.">;
             bool UseRangedWeapon : 1 <name = "Modified by ranged weapon", comment = "If Modified by weapon is set, this changes the weapon modifying the skill to ranged weapon">;
             bool UnknownSpecialMoveRelated : 1;
 
@@ -686,16 +737,18 @@ typedef struct()
             bool UnknownSupportRelated : 1;
             bool UnknownSummonRelated : 1;
             bool UseWeapon : 1 <name = "Modified by weapon", comment = "The skill's element and other values are modified by equipped melee weapon">;
-            bool KillCasterAfterUse : 1 <name = "Kill caster after use">;
+            bool KillCasterAfterUse : 1 <name = "Kill caster after use (bit0)", comment = "EXE: FUN_140D52C80: an HP-cost skill stays usable when HP is at or below the cost only if this is set.">;
         } Flags <name = "Flags">;
 
-    u8 Unknown <name = "Unknown", comment = "Unused in code">;
+    u8 Unknown <name = "Area Type high byte", comment = "EXE: +0x4 is a u16 with Area Type (the parser swaps it). Always 0.">;
     Skill_AreaType PlaceUsage <name = "Area Type", comment = "Determine if it is usable in battle, field, or both">;
     Skill_DamageStat DamageStat <name = "Damage Stat", comment = "Determines which stat is used to determine damage">;
     Skill_CostType CostType <name = "Cost Type">;
     u16 SkillCost <name = "Skill Cost", comment = "% of max HP or fixed amount of SP">;
-    u8 Add2 <name = "Add 256 SP Cost for every 1 value">;
-    Skill_PhysicalOrMagicSkill PhysicalOrMagic <name = "Physical or Magic?", comment = "determines what's affected by either Charge or Concentrate, but doesn't seem to change what's reflected by Tetrakarn or Makarakarn. Needs more testing">;
+    // EXE: +0xA is ONE u16 (parser swaps it). Cost functions FUN_140D4E340 / FUN_140D52120:
+    //   cost = SkillCost (or SkillCost% of max HP/SP) + this value.
+    // The old template split it into 'Add 256 SP Cost' (high byte) and 'Physical or Magic?' (low byte, 1 on HP-cost skills = +1 HP).
+    u16 FlatCostAdd <name = "Flat Cost Added", comment = "Added after the percent cost. Old names: high byte 'Add 256 SP Cost for every 1 value', low byte 'Physical or Magic?'.">;
     Skill_NumberOfTargets NumberOfTargets <name = "Number of Targets">;
 
     struct
@@ -706,8 +759,8 @@ typedef struct()
         } ValidTargets <name = "Valid Targets">;
     
     Skill_TargetRestrictions TargetRestrictions <name = "Additional Target Restrictions">;
-    u8 Unknown <name = "Unknown", comment = "Unused in code">;
-    u32 Unknown <name = "Unknown", comment = "Used but I don't know what for">;
+    u8 Unknown <name = "Unused +0xF", comment = "0 in all rows, no reads found">;
+    u32 Unknown <name = "Target State Mask", format=hex, comment = "EXE: target list builders FUN_140A61370, FUN_140AF2AF0, FUN_140753940. Bit n = ailment n (same numbering as the ailment lists). A target with a set state is skipped; cure skills use it to pick who has the ailment. Bit 19 clear = may target knocked-out units. Most skills 0x00080000; Recarm 0xFFF7FFFF.">;
     u8 Accuracy <name = "Accuracy">;
     u8 MinHits <name = "Minimum Number of Hits">;
     u8 MaxHits <name = "Maximum Number of Hits">;
@@ -737,12 +790,12 @@ typedef struct()
         } SPEffect <name = "Damage/Healing Type for SP">;
 
 
-    u8 Unknown <name = "Unknown", comment = "Unused in code">;
+    u8 Unknown <name = "Unused +0x1B", comment = "0 in all rows, no reads found">;
     u16 SPAmount <name = "SP amount">;
     Skill_ApplyOrCureEffect ApplyOrCureEffect <name = "Apply or Cure Effect?", comment = "Ignore resistance works 100% for Physical. Magic including Light, Dark, Almighty can only Semi Pierce (NULL, DRAIN, REPEL can't be pierced)">;
     u8 SecondaryEffectChance <name = "Effect Chance">;
 
-    u8 Unknown <name = "Unknown", comment = "Technically part of ailment list as it's a uint, but this byte is unused">;
+    u8 Unknown <name = "Ailment bits 24-31", comment = "High byte of the u32 ailment mask. EXE: FUN_140D6F2B0 loops bits 0-23 only.">;
     struct
         {
             bool Counter : 1 <name = "Counter? Flag 23", comment = "it may be possibly counter mode exclusive to Yaldabaoth">;
@@ -828,12 +881,12 @@ typedef struct()
         } BuffDebuff <name = "Buffs and Debuffs">;
 
     u16 BattleMessage <name = "Battle Message", comment = "This is only working with CBT mod. This will allow you use to battle message from DatJyokoHelp file">;
-	u8 UnknownR;
+	u8 UnknownR <name = "Effect Mask 2 bits 8-15", comment = "+0x28 is one u32 for the game (parser swaps it). Bits 0-1 are mapped by FUN_140D7CEB0 mode 1; bits 16-31 = Battle Message (CBT).">;
     Skill_OtherEffect OtherBuff <name = "Other Buffs", comment = "Put 2 to make All Barriers that Drains">;
     Skill_ExtraEffect ExtraEffect <name = "Extra Effects", comment = "Ignore resistance works 100% for Physical. Magic including Light, Dark, Almighty can only Semi Pierce (NULL, DRAIN, REPEL can't be pierced).">;
     u8 CritChance <name = "Crit Chance", comment = "Only works for Physical or Gun skills">;
-    u8 ForItem <name = "For Item?", comment = "Not sure what this does since it has 20 value on Firecracker, Magatama item">;
-    u8 Unknown <name = "Unknown", comment = "Unused in code">;
+    u8 ForItem <name = "For Item?", comment = "Not sure what this does since it has 20 value on Firecracker, Magatama item. No read found in the 305 known reads of this table (obfuscated code may still read it).">;
+    u8 Unknown <name = "Unused +0x2F", comment = "0 in all rows, no reads found">;
 } TSkill_ActiveSkillData <name="Active Skill Data">;
 
 typedef struct
@@ -842,7 +895,7 @@ typedef struct
     uint AllAffinitiesAreTechnical<name = "All Affinities are Technical", comment = "If set to 1, the TechnicalAffinities array is ignored; instead, ALL damaging skills inflict Technical damage agaisnt these ailments.">;
     Tech_TechnicalSkillAffinity TechnicalAffinities[5]<name = "Technical Affinities", comment = "Skills of these affinities are Technical against foes with the above ailments.">;
     float damageMultiplier <name = "Damage Multiplier", comment = "Technicals of this type will multiply damage by this amount, plus up to 0.3 for party's Techncial Rank.">;
-    u32 UnknownR;
+    u32 UnknownR <name = "Unused +0x20", comment = "Swapped by the parser, no reads found.">;
     Tech_RequiresKnowingTheHeart RequiresKnowingTheHeart<name = "Requires Knowing the Heart", comment = "If set to Yes, this entry of the map only applies if you've read the book \"Knowing the Heart\" for extra Tech combos.">;
 } TSkill_Skill_TechnicalMap <name = "Technical Combo Map">;
 
@@ -1045,10 +1098,16 @@ typedef struct
     u16 RESERVE_82<name="RESERVE">;
 } TItem_RangedWeapons <name ="Ranged Weapons">;
 
+// EXE parser FUN_140D76E70: segment 9 is NOT a footer. 20-byte rows (heap ptr 0x1428DF318, count 0x1428DF320):
+// swaps u32 +0x0, u16 +0x4, u16 +0x6; +0x8..+0x13 are bytes.
+// Looked up by u32 item ID: FUN_140EE3AA0 (reached from FlowScript UPDATE_CMB_EVERYMORNING), FUN_140C781E0, FUN_140E3C290.
 typedef struct
 {
-    u8 Unknown;
-} TItem_Footer <name ="Footer">;
+    u32 ItemKey <name = "Item ID", format=hex, comment = "Lookup key">;
+    u16 Unknown04;
+    u16 Unknown06;
+    u8  Values[12] <comment = "Vanilla: one byte set to 1 or 2, position steps by one per row">;
+} TItem_Footer <name ="Item Lookup (seg 9)", read=Str("Item 0x%X", this.ItemKey)>;
 
 typedef struct
 {
@@ -1154,25 +1213,40 @@ typedef struct
 	u8 AlignmentReserve;
 } TVisual_PersonaVisualVariablesA <name = "Persona Visual Variables A Back View">;
 
+// VISUAL "B" segments are all arrays of the same 0x48-byte camera move.
+// EXE: parser FUN_140D75C50 swaps u32 +0x0/+0x4 and every float; FUN_1409A3080 passes (row, count) to the camera
+// builder thunk 0x14A818F20: enemies -> EnemyB row, 2 cameras; players -> PlayerB row + 0x168, 4 cameras.
+// Data: eye/target Y are heights, roll -15..10, FOV 25..59 (always 40 in EnemyB).
 typedef struct
 {
-    u8 Unknown[ 648 ];
-} TVisual_PlayerVisualVariablesB <name = "Player Visual Variables B">;
+    f32 EyeX; f32 EyeY; f32 EyeZ;
+    f32 TargetX; f32 TargetY; f32 TargetZ;
+    f32 Roll <comment = "degrees">;
+    f32 FOV <comment = "degrees">;
+} TVisual_CameraKey <name = "Camera Key", read=Str("eye (%.1f %.1f %.1f) fov %.0f", this.EyeX, this.EyeY, this.EyeZ, this.FOV)>;
 
 typedef struct
 {
-    struct
-    {
-        u32 Field00;
-        u32 Field04;
-        f32 Field08[16];
-    } Entries[5];
-} TVisual_EnemyVisualVariablesB <name = "Enemy Visual Variables B">;
+    u32 Frames <name = "Frames", comment = "Move length. Common: 20, 25, 50">;
+    u32 Mode <name = "Mode / Easing", comment = "0-4">;
+    TVisual_CameraKey Start;
+    TVisual_CameraKey End;
+} TVisual_CameraMove <name = "Camera Move", read=Str("%d frames, mode %d", this.Frames, this.Mode)>;
 
 typedef struct
 {
-    u8 Unknown[ 576 ];
-} TVisual_PersonaVisualVariablesB <name = "Persona Visual Variables B Front View">;
+    TVisual_CameraMove Camera[9] <comment = "Camera[5..8] (+0x168) are used by FUN_1409A3080 for players">;
+} TVisual_PlayerVisualVariablesB <name = "Player Visual Variables B (9 cameras)">;
+
+typedef struct
+{
+    TVisual_CameraMove Entries[5] <comment = "Entries[0..1] are used by FUN_1409A3080 for enemies">;
+} TVisual_EnemyVisualVariablesB <name = "Enemy Visual Variables B (5 cameras)">;
+
+typedef struct
+{
+    TVisual_CameraMove Camera[8];
+} TVisual_PersonaVisualVariablesB <name = "Persona Visual Variables B Front View (8 cameras)">;
 
 //---------------------------------------------
 // Parse file structure
@@ -1188,9 +1262,9 @@ enum TableSegmentType
     TableSegmentType_Player_HPSPPerLevel,
     TableSegmentType_Player_PlayerSegment3,
     TableSegmentType_Player_PlayerSegment4,
+    TableSegmentType_Player_PlayerSegment5,
 	TableSegmentType_Player_PlayerSegment6,
-    TableSegmentType_Exist_Segment1,
-    TableSegmentType_Exist_Segment2,
+    TableSegmentType_Exist_Table,
     TableSegmentType_Elsai_Segment0,
     TableSegmentType_Elsai_Segment1,
     TableSegmentType_AICalc_Segment1,
@@ -1276,15 +1350,14 @@ typedef struct( TableSegmentType _type )
         case TableSegmentType_Player_PlayerSegment4:
             TPlayer_PlayerSegment4 PlayerSegment4[ Size / sizeof( TPlayer_PlayerSegment4 ) ];
             break;
+        case TableSegmentType_Player_PlayerSegment5:
+            TPlayer_PlayerSegment5 PlayerSegment5[ Size / sizeof( TPlayer_PlayerSegment5 ) ];
+            break;
 case TableSegmentType_Player_PlayerSegment6:
             TPlayer_PlayerSegment6 PlayerSegment6[ Size / sizeof( TPlayer_PlayerSegment6 ) ];
             break;
-        case TableSegmentType_Exist_Segment1:
-            TExist_Segment1 Entries[ Size / sizeof( TExist_Segment1 ) ];
-            break;
-
-        case TableSegmentType_Exist_Segment2:
-            TExist_Segment2 Entries[ Size / sizeof( TExist_Segment2 ) ];
+        case TableSegmentType_Exist_Table:
+            TExist_Table Table( Size );
             break;
 
         case TableSegmentType_Elsai_Segment0:
@@ -1418,7 +1491,7 @@ case TableSegmentType_Player_PlayerSegment6:
             break;
 
         case TableSegmentType_Unit_Unknown:
-            TUnitUnknown VisualIndices[ Size / sizeof( TUnitUnknown ) ];
+            TUnitUnknown AnalysisGroups[ Size / sizeof( TUnitUnknown ) ];
             break;
 
         case TableSegmentType_Visual_EnemyVisualVariablesA:
@@ -1486,6 +1559,7 @@ typedef struct( string tableName, u32 endOffset )
                 case 1: segmentType = TableSegmentType_Player_HPSPPerLevel; break;
                 case 2: segmentType = TableSegmentType_Player_PlayerSegment3; break;
                 case 3: segmentType = TableSegmentType_Player_PlayerSegment4; break;
+                case 4: segmentType = TableSegmentType_Player_PlayerSegment5; break;
 				case 5: segmentType = TableSegmentType_Player_PlayerSegment6; break;
             }
         }
@@ -1493,8 +1567,7 @@ typedef struct( string tableName, u32 endOffset )
         {
             switch ( segmentIndex )
             {
-                case 0: segmentType = TableSegmentType_Exist_Segment1; break;  // why tf isn't this working, arggghh
-                case 1: segmentType = TableSegmentType_Exist_Segment2; break;  // why tf isn't this working, arggghh
+                case 0: segmentType = TableSegmentType_Exist_Table; break;  // one segment with its own header (see TExist_Table)
             }
         }
         else if ( !Stricmp( tableName, "elsai" ) )

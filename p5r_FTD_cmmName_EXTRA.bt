@@ -1,0 +1,10 @@
+//------------------------------------------------
+//      File: p5r_FTD_cmmName_EXTRA.bt
+//   Purpose: Persona 5 Royal cmmName_EXTRA.ctd (loose file, e.g. for FEmulator).
+//            Game path: EN.CPK\INIT\CMM.BIN > cmmName_EXTRA.ctd
+//            Field names and notes: Persona_5R_FTD.bt / Persona_5R_FTD_auto.bt
+//  Category: Game
+// File Mask: cmmName_EXTRA.ctd
+//------------------------------------------------
+#define FTD_TABLE_NAME "cmmName_EXTRA"
+#include "Persona_5R_FTD.bt"

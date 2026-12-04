@@ -174,6 +174,7 @@ typedef struct( s32 type )
         case FbnListType_Trigger2: struct FbnTriggerVolume Entry[ EntryCount ]; break;
         case FbnListType_Trigger3: struct FbnTriggerVolume Entry[ EntryCount ]; break;
         case 21: struct FbnBlock21Entry Entry[ EntryCount ]; break;
+        case 26: struct FbnBlock26Entry Entry[ EntryCount ]; break;
 
         default:
             Printf( "[FbnList] Unhandled block entry type: %d\n", type );
@@ -186,27 +187,47 @@ typedef struct
 {
     SetRandomBackColor();
 
-    s16 Field00; // 0
-    s16 Field02; // 1
-    s16 Field04;
-    s16 Field06;
+    // P5R.exe type-1 reader FUN_14109C270 (100-byte entry): u32 +0, bytes +4..+7, then u32/f32 from +8 (all byte-swapped).
+    // Main field load (FUN_14152C590) reads types 1, 14, 22 from field/data/fXXX_XXX_XX.FBN.
+    u32 Field00 <comment = "One u32 (old template: two s16). Usually 1">;
+    u8  Field04;
+    u8  Field05;
+    u8  Field06 <comment = "EXE: forced to 0xFF when the block Version is below 0x12112700">;
+    u8  Field07;
     Vector3 Center;
-    f32 Field14;
-    f32 Field18;
-    f32 Field1C;
-    f32 Field20;
-    f32 Field24; // was 0, might be s32
-    f32 Field28; // was 0, might be s32
+    Vector3 Normal <comment = "Was Field14/18/1C. (0, 1, 0) in vanilla data">;
+    f32 Field20 <comment = "Size value, e.g. 96">;
+    f32 Field24 <comment = "Size value, e.g. 104">;
+    f32 Field28 <comment = "0 or about 3.1 (rotation in radians?)">;
     Vector3 BottomRight;
     Vector3 TopRight;
     Vector3 BottomLeft;
     Vector3 TopLeft;
-    f32 Field5C; // was 0, might be s32
-    f32 Field60; // was 0, might be s32
-
-    Printf( "Field60=%d\n", Field60 );
+    u32 Field5C;
+    u32 Field60;
 
 } FbnTriggerVolume <optimize=false>;
+
+// Block type 26: 100-byte entry, P5R.exe reader FUN_141097F60 (layout differs from FbnTriggerVolume).
+typedef struct
+{
+    SetRandomBackColor();
+
+    u32 Field00;
+    u8  Field04;
+    u8  Shape <comment = "EXE: 1 = radius is Radius below; otherwise radius = half the distance between corner 1 and corner 4 (XZ)">;
+    u16 Field06;
+    u16 Field08;
+    u16 Field0A;
+    Vector3 Position;
+    Vector3 Normal <comment = "(0, 1, 0) in data">;
+    f32 Radius <comment = "Used when Shape == 1">;
+    f32 Field28;
+    f32 Field2C;
+    Vector3 Corner[4];
+    u16 Angle <comment = "EXE: 0 or negative becomes 360">;
+    u16 Field62 <comment = "EXE: cleared to 0 on load">;
+} FbnBlock26Entry <optimize=false>;
 
 typedef struct
 {

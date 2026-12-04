@@ -1,0 +1,10 @@
+//------------------------------------------------
+//--- 010 Editor v17 Binary Template
+//      File: p5r_FCL_fclCombPublicFailPs.bt
+//   Purpose: Persona 5 Royal fclCombPublicFailPs.ftd (loose file from init/FCLTABLE.BIN, e.g. for FEmulator).
+//            Field names and notes: p5r_fclTable.bt
+//  Category: Game
+// File Mask: fclCombPublicFailPs.ftd
+//------------------------------------------------
+#define FCL_TABLE_NAME "fclCombPublicFailPs"
+#include "p5r_fclTable.bt"

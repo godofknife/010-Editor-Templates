@@ -1,0 +1,10 @@
+//------------------------------------------------
+//      File: p5r_FTD_cmpPsCoopChgPersonalTable.bt
+//   Purpose: Persona 5 Royal cmpPsCoopChgPersonalTable.ctd (loose file, e.g. for FEmulator).
+//            Game path: EN.CPK\INIT\CMPTABLE.BIN > cmpPsCoopChgPersonalTable.ctd
+//            Field names and notes: Persona_5R_FTD.bt / Persona_5R_FTD_auto.bt
+//  Category: Game
+// File Mask: cmpPsCoopChgPersonalTable.ctd
+//------------------------------------------------
+#define FTD_TABLE_NAME "cmpPsCoopChgPersonalTable"
+#include "Persona_5R_FTD.bt"

@@ -1,0 +1,10 @@
+//------------------------------------------------
+//      File: p5r_FTD_FLDWHOLEMAPTABLEDNG.bt
+//   Purpose: Persona 5 Royal FLDWHOLEMAPTABLEDNG.FTD (loose file, e.g. for FEmulator).
+//            Game path: EN.CPK\FIELD\PANEL\FLDWHOLEMAPTABLEDNG.FTD
+//            Field names and notes: Persona_5R_FTD.bt / Persona_5R_FTD_auto.bt
+//  Category: Game
+// File Mask: FLDWHOLEMAPTABLEDNG.FTD
+//------------------------------------------------
+#define FTD_TABLE_NAME "FLDWHOLEMAPTABLEDNG"
+#include "Persona_5R_FTD.bt"

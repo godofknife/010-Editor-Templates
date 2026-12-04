@@ -1,0 +1,10 @@
+//------------------------------------------------
+//      File: p5r_FTD_FLDPLACENAME.bt
+//   Purpose: Persona 5 Royal FLDPLACENAME.FTD (loose file, e.g. for FEmulator).
+//            Game path: EN.CPK\FIELD\FTD\FLDPLACENAME.FTD
+//            Field names and notes: Persona_5R_FTD.bt / Persona_5R_FTD_auto.bt
+//  Category: Game
+// File Mask: FLDPLACENAME.FTD
+//------------------------------------------------
+#define FTD_TABLE_NAME "FLDPLACENAME"
+#include "Persona_5R_FTD.bt"

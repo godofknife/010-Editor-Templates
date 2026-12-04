@@ -1,0 +1,10 @@
+//------------------------------------------------
+//      File: p5r_FTD_FLDMODELSE.bt
+//   Purpose: Persona 5 Royal FLDMODELSE.FTD (loose file, e.g. for FEmulator).
+//            Game path: BASE.CPK\FIELD\FTD\FLDMODELSE.FTD
+//            Field names and notes: Persona_5R_FTD.bt / Persona_5R_FTD_auto.bt
+//  Category: Game
+// File Mask: FLDMODELSE.FTD
+//------------------------------------------------
+#define FTD_TABLE_NAME "FLDMODELSE"
+#include "Persona_5R_FTD.bt"

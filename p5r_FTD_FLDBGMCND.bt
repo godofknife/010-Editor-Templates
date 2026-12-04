@@ -1,0 +1,10 @@
+//------------------------------------------------
+//      File: p5r_FTD_FLDBGMCND.bt
+//   Purpose: Persona 5 Royal FLDBGMCND.FTD (loose file, e.g. for FEmulator).
+//            Game path: BASE.CPK\FIELD\FTD\FLDBGMCND.FTD
+//            Field names and notes: Persona_5R_FTD.bt / Persona_5R_FTD_auto.bt
+//  Category: Game
+// File Mask: FLDBGMCND.FTD
+//------------------------------------------------
+#define FTD_TABLE_NAME "FLDBGMCND"
+#include "Persona_5R_FTD.bt"

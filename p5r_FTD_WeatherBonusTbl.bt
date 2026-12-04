@@ -1,0 +1,10 @@
+//------------------------------------------------
+//      File: p5r_FTD_WeatherBonusTbl.bt
+//   Purpose: Persona 5 Royal WeatherBonusTbl.ftd (loose file, e.g. for FEmulator).
+//            Game path: EN.CPK\INIT\FCLTABLE.BIN > WeatherBonusTbl.ftd
+//            Field names and notes: Persona_5R_FTD.bt / Persona_5R_FTD_auto.bt
+//  Category: Game
+// File Mask: WeatherBonusTbl.ftd
+//------------------------------------------------
+#define FTD_TABLE_NAME "WeatherBonusTbl"
+#include "Persona_5R_FTD.bt"

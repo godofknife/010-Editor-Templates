@@ -1,0 +1,10 @@
+//------------------------------------------------
+//      File: p5r_FTD_ttrSortTable_BATTLE.bt
+//   Purpose: Persona 5 Royal ttrSortTable_BATTLE.ttd (loose file, e.g. for FEmulator).
+//            Game path: EN.CPK\INIT\TTRTABLE.BIN > ttrSortTable_BATTLE.ttd
+//            Field names and notes: Persona_5R_FTD.bt / Persona_5R_FTD_auto.bt
+//  Category: Game
+// File Mask: ttrSortTable_BATTLE.ttd
+//------------------------------------------------
+#define FTD_TABLE_NAME "ttrSortTable_BATTLE"
+#include "Persona_5R_FTD.bt"

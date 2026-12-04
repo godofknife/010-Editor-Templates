@@ -1,0 +1,10 @@
+//------------------------------------------------
+//--- 010 Editor v17 Binary Template
+//      File: p5r_FCL_fclSimpleHelp.bt
+//   Purpose: Persona 5 Royal fclSimpleHelp.ftd (loose file from init/FCLTABLE.BIN, e.g. for FEmulator).
+//            Field names and notes: p5r_fclTable.bt
+//  Category: Game
+// File Mask: fclSimpleHelp.ftd
+//------------------------------------------------
+#define FCL_TABLE_NAME "fclSimpleHelp"
+#include "p5r_fclTable.bt"

@@ -1,0 +1,42 @@
+// Shared PDD entry for p5r_shdPersona.pdd.bt and p5r_shdPersonaenemy.pdd.bt (P5R PC, little-endian).
+// Field meanings from P5R.exe: entry lookup FUN_1415BB880, users FUN_1415B8460, FUN_1415B8580,
+// FUN_1415BA330 (idle animation player), FUN_1415BA810, zoom getters FUN_1415B8BF0 / FUN_1415B90C0 / FUN_1415EDE90.
+// Byte-swap routine FUN_1415BCCC0 proves widths: u16 at +0/+2/+6/+8, single bytes at +4/+5/+A/+B, 4-byte values from +0xC.
+
+typedef struct { float X; float Y; float Z; } Vec3f;
+typedef struct { float X; float Y; float Z; float W; } Vec4f;
+
+typedef struct
+{
+    char Magic[4] <comment = "SHDPERSONAENEMY: 'DDME'. SHDPERSONA: '5DTF'">;
+    uint Version <format=hex, comment = "Enemy file: 0x01000004. 0x01000003 makes the game rescale View by Scale on load (FUN_1415BBFB0)">;
+    uint Unknown08;
+    uint FileSize <comment = "EXE: must equal the loaded size or the file is ignored">;
+} PDD_Header;
+
+typedef struct {
+  ushort  Flags<comment="Rotation Locks can be enabled here">; // 0001 - enabled
+  ushort  AnimationID<format=decimal, comment = "EXE: idle animation played on the display model (FUN_141552790)">;
+
+  ubyte   IntroSequence <name = "Intro Sequence", comment = "EXE: 1 = play intro steps (anims 6, 8, 10 from table 0x14188E47C) before the idle; 0 = play anim 5 first">;
+  ubyte   SecondTrack <name = "Second Track Mode", comment = "EXE: 1 = also drive animation track 1 with the same start time; 2 = FUN_1415BA810 takes another path">;
+  short   StartFrame <name = "Idle Start Frame", comment = "EXE: idle starts at StartFrame / fps">;
+  short   LoopFrames <name = "Idle Loop Frames", comment = "EXE: idle restarts at (StartFrame + LoopFrames) / fps once that much time has passed">;
+  ubyte   RepeatStep <name = "Repeat Intro Step", comment = "EXE: when 1, intro step 2 repeats (anim 9)">;
+  byte    RepeatCount <name = "Repeat Count", comment = "EXE: max repeats of intro step 2">;
+
+  Vec3f View <comment = "Camera offset. EXE: display zoom = (300 - View.Z) / 300">;
+  Vec3f Rot;
+
+  uint  Field24 <comment = "0 in all rows, no reads found">;
+  uint  Field28 <comment = "0 in all rows, no reads found">;
+
+  float MaxRotationLeft;
+  float MaxRotationRight;
+
+  float Scale <comment = "Only used when Version is 0x01000003: View.XY /= Scale, View.Z = (View.Z - 300) / Scale + 300, then Scale = 1">;
+
+  Vec4f Light;
+
+  uint  LightRGBA;
+} PDD <size=0x4c,optimize=false>;

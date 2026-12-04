@@ -1,0 +1,10 @@
+//------------------------------------------------
+//--- 010 Editor v17 Binary Template
+//      File: p5r_FCL_fclCmmRankMsgNo.bt
+//   Purpose: Persona 5 Royal fclCmmRankMsgNo.ftd (loose file from init/FCLTABLE.BIN, e.g. for FEmulator).
+//            Field names and notes: p5r_fclTable.bt
+//  Category: Game
+// File Mask: fclCmmRankMsgNo.ftd
+//------------------------------------------------
+#define FCL_TABLE_NAME "fclCmmRankMsgNo"
+#include "p5r_fclTable.bt"

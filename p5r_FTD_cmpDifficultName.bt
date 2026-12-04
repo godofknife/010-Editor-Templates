@@ -1,0 +1,10 @@
+//------------------------------------------------
+//      File: p5r_FTD_cmpDifficultName.bt
+//   Purpose: Persona 5 Royal cmpDifficultName.ctd (loose file, e.g. for FEmulator).
+//            Game path: EN.CPK\INIT\CMPTABLE.BIN > cmpDifficultName.ctd
+//            Field names and notes: Persona_5R_FTD.bt / Persona_5R_FTD_auto.bt
+//  Category: Game
+// File Mask: cmpDifficultName.ctd
+//------------------------------------------------
+#define FTD_TABLE_NAME "cmpDifficultName"
+#include "Persona_5R_FTD.bt"

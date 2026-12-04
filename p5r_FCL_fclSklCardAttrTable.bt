@@ -1,0 +1,10 @@
+//------------------------------------------------
+//--- 010 Editor v17 Binary Template
+//      File: p5r_FCL_fclSklCardAttrTable.bt
+//   Purpose: Persona 5 Royal fclSklCardAttrTable.ftd (loose file from init/FCLTABLE.BIN, e.g. for FEmulator).
+//            Field names and notes: p5r_fclTable.bt
+//  Category: Game
+// File Mask: fclSklCardAttrTable.ftd
+//------------------------------------------------
+#define FCL_TABLE_NAME "fclSklCardAttrTable"
+#include "p5r_fclTable.bt"

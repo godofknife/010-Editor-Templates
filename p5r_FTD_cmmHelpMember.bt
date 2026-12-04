@@ -1,0 +1,10 @@
+//------------------------------------------------
+//      File: p5r_FTD_cmmHelpMember.bt
+//   Purpose: Persona 5 Royal cmmHelpMember.ctd (loose file, e.g. for FEmulator).
+//            Game path: EN.CPK\INIT\CMM.BIN > cmmHelpMember.ctd
+//            Field names and notes: Persona_5R_FTD.bt / Persona_5R_FTD_auto.bt
+//  Category: Game
+// File Mask: cmmHelpMember.ctd
+//------------------------------------------------
+#define FTD_TABLE_NAME "cmmHelpMember"
+#include "Persona_5R_FTD.bt"

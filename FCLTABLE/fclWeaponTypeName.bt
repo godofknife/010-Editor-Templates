@@ -1,0 +1,13 @@
+//------------------------------------------------
+//--- 010 Editor v17 Binary Template
+//      File: fclWeaponTypeName.bt
+//   Purpose: Persona 5 Royal fclWeaponTypeName.ftd (loose file from init/FCLTABLE.BIN, e.g. for FEmulator).
+//            Field names and notes: ../p5r_fclTable.bt
+//  Category: Game
+// File Mask: fclWeaponTypeName.ftd
+//------------------------------------------------
+#define FCL_TABLE_NAME "fclWeaponTypeName"
+#include "../common/include.h"
+#include "../Persona_5R_ENUMS_FTD.bt"
+#include "../p5r_personaenums.bt"
+#include "../p5r_fclTable.bt"

@@ -1,0 +1,10 @@
+//------------------------------------------------
+//      File: p5r_FTD_cmmPC_PARAM_Name.bt
+//   Purpose: Persona 5 Royal cmmPC_PARAM_Name.ctd (loose file, e.g. for FEmulator).
+//            Game path: EN.CPK\INIT\CMM.BIN > cmmPC_PARAM_Name.ctd
+//            Field names and notes: Persona_5R_FTD.bt / Persona_5R_FTD_auto.bt
+//  Category: Game
+// File Mask: cmmPC_PARAM_Name.ctd
+//------------------------------------------------
+#define FTD_TABLE_NAME "cmmPC_PARAM_Name"
+#include "Persona_5R_FTD.bt"

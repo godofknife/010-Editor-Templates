@@ -1,0 +1,10 @@
+//------------------------------------------------
+//      File: p5r_FTD_FLDSYMSUMMON.bt
+//   Purpose: Persona 5 Royal FLDSYMSUMMON.FTD (loose file, e.g. for FEmulator).
+//            Game path: BASE.CPK\FIELD\FTD\FLDSYMSUMMON.FTD
+//            Field names and notes: Persona_5R_FTD.bt / Persona_5R_FTD_auto.bt
+//  Category: Game
+// File Mask: FLDSYMSUMMON.FTD
+//------------------------------------------------
+#define FTD_TABLE_NAME "FLDSYMSUMMON"
+#include "Persona_5R_FTD.bt"

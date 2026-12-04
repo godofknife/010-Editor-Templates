@@ -1,0 +1,10 @@
+//------------------------------------------------
+//--- 010 Editor v17 Binary Template
+//      File: p5r_FCL_fclCombineTable_NormalHouma.bt
+//   Purpose: Persona 5 Royal fclCombineTable_NormalHouma.ftd (loose file from init/FCLTABLE.BIN, e.g. for FEmulator).
+//            Field names and notes: p5r_fclTable.bt
+//  Category: Game
+// File Mask: fclCombineTable_NormalHouma.ftd
+//------------------------------------------------
+#define FCL_TABLE_NAME "fclCombineTable_NormalHouma"
+#include "p5r_fclTable.bt"

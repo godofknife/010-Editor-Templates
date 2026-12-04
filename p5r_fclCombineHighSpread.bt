@@ -25,6 +25,7 @@ typedef struct
     short Rank <name = "Unlocks at Rank:">;
     ConfidantFunction Function <name = "Confidant Function">;
     short Unknown <name = "Unknown">;
+    u32 EnablingBitflag <name = "Enabling Bitflag">; // P5R: slot is 12 bytes, entry = 10 slots = 120 (P5R.exe swap handler)
 } Table_cmmFunction[ 10 ] <name = "Confidant Functions">;
 
 typedef struct
@@ -85,9 +86,12 @@ typedef struct
     ItemizationType Type : 4 <name = "Result Item Type">;
     ushort Item : 12 <name = "Result Item ID">;
     ushort Unknown;
+    ItemizationType Type : 4 <name = "Result Item Type (Alarm Velvet Room)">;
+    ushort Item : 12 <name = "Result Item ID (Alarm Velvet Room)">;
+    ushort Unknown;
     ItemizationType Type : 4 <name = "Required Item Type">;
     ushort Item : 12 <name = "Required Item">;
-} Table_fclCombElectItem <name = "Persona Itemization">;
+} Table_fclCombElectItem <name = "Persona Itemization">; // P5R: 12 bytes (P5R.exe swaps 3 x u32)
 
 typedef struct( string fileName )
 {

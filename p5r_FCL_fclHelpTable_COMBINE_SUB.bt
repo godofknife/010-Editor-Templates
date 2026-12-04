@@ -1,0 +1,10 @@
+//------------------------------------------------
+//--- 010 Editor v17 Binary Template
+//      File: p5r_FCL_fclHelpTable_COMBINE_SUB.bt
+//   Purpose: Persona 5 Royal fclHelpTable_COMBINE_SUB.ftd (loose file from init/FCLTABLE.BIN, e.g. for FEmulator).
+//            Field names and notes: p5r_fclTable.bt
+//  Category: Game
+// File Mask: fclHelpTable_COMBINE_SUB.ftd
+//------------------------------------------------
+#define FCL_TABLE_NAME "fclHelpTable_COMBINE_SUB"
+#include "p5r_fclTable.bt"

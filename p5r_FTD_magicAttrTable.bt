@@ -1,0 +1,10 @@
+//------------------------------------------------
+//      File: p5r_FTD_magicAttrTable.bt
+//   Purpose: Persona 5 Royal magicAttrTable.ftd (loose file, e.g. for FEmulator).
+//            Game path: EN.CPK\INIT\FCLTABLE.BIN > magicAttrTable.ftd
+//            Field names and notes: Persona_5R_FTD.bt / Persona_5R_FTD_auto.bt
+//  Category: Game
+// File Mask: magicAttrTable.ftd
+//------------------------------------------------
+#define FTD_TABLE_NAME "magicAttrTable"
+#include "Persona_5R_FTD.bt"

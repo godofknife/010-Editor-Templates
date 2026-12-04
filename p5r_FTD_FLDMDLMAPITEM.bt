@@ -1,0 +1,10 @@
+//------------------------------------------------
+//      File: p5r_FTD_FLDMDLMAPITEM.bt
+//   Purpose: Persona 5 Royal FLDMDLMAPITEM.FTD (loose file, e.g. for FEmulator).
+//            Game path: BASE.CPK\FIELD\PANEL\MIDDLE_MAP\FLDMDLMAPITEM.FTD
+//            Field names and notes: Persona_5R_FTD.bt / Persona_5R_FTD_auto.bt
+//  Category: Game
+// File Mask: FLDMDLMAPITEM.FTD
+//------------------------------------------------
+#define FTD_TABLE_NAME "FLDMDLMAPITEM"
+#include "Persona_5R_FTD.bt"

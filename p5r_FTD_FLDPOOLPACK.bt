@@ -1,0 +1,10 @@
+//------------------------------------------------
+//      File: p5r_FTD_FLDPOOLPACK.bt
+//   Purpose: Persona 5 Royal FLDPOOLPACK.FTD (loose file, e.g. for FEmulator).
+//            Game path: BASE.CPK\FIELD\FTD\FLDPOOLPACK.FTD
+//            Field names and notes: Persona_5R_FTD.bt / Persona_5R_FTD_auto.bt
+//  Category: Game
+// File Mask: FLDPOOLPACK.FTD
+//------------------------------------------------
+#define FTD_TABLE_NAME "FLDPOOLPACK"
+#include "Persona_5R_FTD.bt"

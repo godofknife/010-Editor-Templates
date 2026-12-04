@@ -28,7 +28,7 @@ typedef struct
     u32 FalseFlag<name="Disabling Bitflag ">;
 } Bitflags;
 
-enum<short> PromptTypeList
+enum<ubyte> PromptTypeList
 {
     EXAMINE_fldCheckName0 = 0,
     GO_Blank = 1,
@@ -48,6 +48,8 @@ enum<short> PromptTypeList
 
 typedef struct
 {
+    // P5R.exe HTB loader FUN_14EF50BE0 never copies these bytes (0 in all files).
+    // At run time the game fills its own slots here: +0x20 = PromptType, +0x22 = NameID (overridable by scripts).
     u8 hitIndex;
     u8 overrideType;
     u16 overrideNameid;
@@ -59,13 +61,14 @@ typedef struct
     LittleEndian();
     SetBackColor( ( color+= color ) * 0x0000FF );
 
-    Bitflags bitflags<name="Entry Flags">; 
-    byte result;
+    Bitflags bitflags<name="Entry Flags", comment="Game flag IDs (0x2000xxxx), 0xFFFFFFFF = none. All 6 are loaded.">;
+    byte result<comment="EXE: not loaded (FUN_14EF50BE0 skips +0x18). 0 in all files">;
     byte HitType<name="Trigger Type">;
     short NameID<name="Text ID">;
     short ProcedureIndex<name="Script Procedure Index">;
-    PromptTypeList PromptType<name="Prompt Table">;
-    maybeunused potentiallyunused<name="Potentially Unused">;
+    PromptTypeList PromptType<name="Prompt Table", comment="EXE: one byte (+0x1E) is loaded">;
+    byte Unused1F<comment="EXE: not loaded">;
+    maybeunused potentiallyunused<name="Unused in file (not loaded)">;
     
     Printf("\nBF Index: %hu\nOverride: %hu\n", ProcedureIndex, PromptType);
 } Entries;

@@ -1,0 +1,10 @@
+//------------------------------------------------
+//      File: p5r_FTD_cmmCall.bt
+//   Purpose: Persona 5 Royal cmmCall.ctd (loose file, e.g. for FEmulator).
+//            Game path: EN.CPK\INIT\CMM.BIN > cmmCall.ctd
+//            Field names and notes: Persona_5R_FTD.bt / Persona_5R_FTD_auto.bt
+//  Category: Game
+// File Mask: cmmCall.ctd
+//------------------------------------------------
+#define FTD_TABLE_NAME "cmmCall"
+#include "Persona_5R_FTD.bt"

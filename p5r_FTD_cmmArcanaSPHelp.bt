@@ -1,0 +1,10 @@
+//------------------------------------------------
+//      File: p5r_FTD_cmmArcanaSPHelp.bt
+//   Purpose: Persona 5 Royal cmmArcanaSPHelp.ctd (loose file, e.g. for FEmulator).
+//            Game path: EN.CPK\INIT\CMM.BIN > cmmArcanaSPHelp.ctd
+//            Field names and notes: Persona_5R_FTD.bt / Persona_5R_FTD_auto.bt
+//  Category: Game
+// File Mask: cmmArcanaSPHelp.ctd
+//------------------------------------------------
+#define FTD_TABLE_NAME "cmmArcanaSPHelp"
+#include "Persona_5R_FTD.bt"

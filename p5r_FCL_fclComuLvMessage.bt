@@ -1,0 +1,10 @@
+//------------------------------------------------
+//--- 010 Editor v17 Binary Template
+//      File: p5r_FCL_fclComuLvMessage.bt
+//   Purpose: Persona 5 Royal fclComuLvMessage.ftd (loose file from init/FCLTABLE.BIN, e.g. for FEmulator).
+//            Field names and notes: p5r_fclTable.bt
+//  Category: Game
+// File Mask: fclComuLvMessage.ftd
+//------------------------------------------------
+#define FCL_TABLE_NAME "fclComuLvMessage"
+#include "p5r_fclTable.bt"

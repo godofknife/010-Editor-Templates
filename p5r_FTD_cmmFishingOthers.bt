@@ -1,0 +1,10 @@
+//------------------------------------------------
+//      File: p5r_FTD_cmmFishingOthers.bt
+//   Purpose: Persona 5 Royal cmmFishingOthers.ctd (loose file, e.g. for FEmulator).
+//            Game path: EN.CPK\INIT\CMM.BIN > cmmFishingOthers.ctd
+//            Field names and notes: Persona_5R_FTD.bt / Persona_5R_FTD_auto.bt
+//  Category: Game
+// File Mask: cmmFishingOthers.ctd
+//------------------------------------------------
+#define FTD_TABLE_NAME "cmmFishingOthers"
+#include "Persona_5R_FTD.bt"

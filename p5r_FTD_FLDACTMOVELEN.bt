@@ -1,0 +1,10 @@
+//------------------------------------------------
+//      File: p5r_FTD_FLDACTMOVELEN.bt
+//   Purpose: Persona 5 Royal FLDACTMOVELEN.FTD (loose file, e.g. for FEmulator).
+//            Game path: BASE.CPK\FIELD\FTD\FLDACTMOVELEN.FTD
+//            Field names and notes: Persona_5R_FTD.bt / Persona_5R_FTD_auto.bt
+//  Category: Game
+// File Mask: FLDACTMOVELEN.FTD
+//------------------------------------------------
+#define FTD_TABLE_NAME "FLDACTMOVELEN"
+#include "Persona_5R_FTD.bt"

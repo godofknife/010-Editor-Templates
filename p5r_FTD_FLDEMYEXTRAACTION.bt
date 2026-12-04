@@ -1,0 +1,10 @@
+//------------------------------------------------
+//      File: p5r_FTD_FLDEMYEXTRAACTION.bt
+//   Purpose: Persona 5 Royal FLDEMYEXTRAACTION.FTD (loose file, e.g. for FEmulator).
+//            Game path: BASE.CPK\FIELD\FTD\FLDEMYEXTRAACTION.FTD
+//            Field names and notes: Persona_5R_FTD.bt / Persona_5R_FTD_auto.bt
+//  Category: Game
+// File Mask: FLDEMYEXTRAACTION.FTD
+//------------------------------------------------
+#define FTD_TABLE_NAME "FLDEMYEXTRAACTION"
+#include "Persona_5R_FTD.bt"

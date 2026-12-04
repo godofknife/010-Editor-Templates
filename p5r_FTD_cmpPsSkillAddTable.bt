@@ -1,0 +1,10 @@
+//------------------------------------------------
+//      File: p5r_FTD_cmpPsSkillAddTable.bt
+//   Purpose: Persona 5 Royal cmpPsSkillAddTable.ctd (loose file, e.g. for FEmulator).
+//            Game path: EN.CPK\INIT\CMPTABLE.BIN > cmpPsSkillAddTable.ctd
+//            Field names and notes: Persona_5R_FTD.bt / Persona_5R_FTD_auto.bt
+//  Category: Game
+// File Mask: cmpPsSkillAddTable.ctd
+//------------------------------------------------
+#define FTD_TABLE_NAME "cmpPsSkillAddTable"
+#include "Persona_5R_FTD.bt"

@@ -1,0 +1,10 @@
+//------------------------------------------------
+//      File: p5r_FTD_FLDDNGASSIST.bt
+//   Purpose: Persona 5 Royal FLDDNGASSIST.FTD (loose file, e.g. for FEmulator).
+//            Game path: BASE.CPK\FIELD\FTD\FLDDNGASSIST.FTD
+//            Field names and notes: Persona_5R_FTD.bt / Persona_5R_FTD_auto.bt
+//  Category: Game
+// File Mask: FLDDNGASSIST.FTD
+//------------------------------------------------
+#define FTD_TABLE_NAME "FLDDNGASSIST"
+#include "Persona_5R_FTD.bt"

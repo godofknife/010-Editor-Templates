@@ -1,0 +1,10 @@
+//------------------------------------------------
+//      File: p5r_FTD_ttrTitleName_SYSTEM.bt
+//   Purpose: Persona 5 Royal ttrTitleName_SYSTEM.ttd (loose file, e.g. for FEmulator).
+//            Game path: EN.CPK\INIT\TTRTABLE.BIN > ttrTitleName_SYSTEM.ttd
+//            Field names and notes: Persona_5R_FTD.bt / Persona_5R_FTD_auto.bt
+//  Category: Game
+// File Mask: ttrTitleName_SYSTEM.ttd
+//------------------------------------------------
+#define FTD_TABLE_NAME "ttrTitleName_SYSTEM"
+#include "Persona_5R_FTD.bt"
